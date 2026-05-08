@@ -1,0 +1,77 @@
+import { useState } from 'react';
+import type { Difficulty } from '../../core/types';
+import { TARGET_SCORE_PRESETS } from '../../data/targetScores';
+import { DifficultySelector } from '../components/DifficultySelector';
+import { RulesModal } from '../components/RulesModal';
+import { SettingsModal } from '../components/SettingsModal';
+import { TargetScoreSelector } from '../components/TargetScoreSelector';
+
+type MainMenuProps = {
+  difficulty: Difficulty;
+  targetScore: number;
+  onDifficultyChange: (difficulty: Difficulty) => void;
+  onStartGame: () => void;
+  onTargetScoreChange: (targetScore: number) => void;
+};
+
+export function MainMenu({
+  difficulty,
+  targetScore,
+  onDifficultyChange,
+  onStartGame,
+  onTargetScoreChange,
+}: MainMenuProps) {
+  const [openModal, setOpenModal] = useState<'rules' | 'settings' | null>(null);
+
+  return (
+    <main className="nox-menu-bg min-h-screen overflow-hidden text-stone-100">
+      <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-5 py-8">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+          <div>
+            <p className="nox-kicker text-cyan-200">Cursed Tavern Dice</p>
+            <h1 className="mt-4 text-6xl font-black tracking-normal text-stone-50 drop-shadow-[0_0_26px_rgba(103,232,249,0.22)] md:text-8xl">
+              NoX Dice
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-stone-300">
+              Bank points against a fair CPU opponent, or risk the turn score on another
+              throw across the rune-lit table.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button className="nox-button nox-button-primary" type="button" onClick={onStartGame}>
+                Start Game
+              </button>
+              <button className="nox-button nox-button-secondary" type="button" onClick={() => setOpenModal('rules')}>
+                Rules
+              </button>
+              <button className="nox-button nox-button-secondary" type="button" onClick={() => setOpenModal('settings')}>
+                Settings
+              </button>
+            </div>
+          </div>
+
+          <div className="nox-panel p-5 text-left shadow-2xl shadow-black/50">
+            <div className="mb-5 border-b border-stone-700/60 pb-4">
+              <p className="nox-kicker">Match Setup</p>
+              <p className="mt-2 text-sm text-stone-400">
+                Choose a target and CPU temperament before sitting at the table.
+              </p>
+            </div>
+
+            <div className="grid gap-6">
+              <TargetScoreSelector
+                presets={TARGET_SCORE_PRESETS}
+                value={targetScore}
+                onChange={onTargetScoreChange}
+              />
+              <DifficultySelector value={difficulty} onChange={onDifficultyChange} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {openModal === 'rules' ? <RulesModal onClose={() => setOpenModal(null)} /> : null}
+      {openModal === 'settings' ? <SettingsModal onClose={() => setOpenModal(null)} /> : null}
+    </main>
+  );
+}
