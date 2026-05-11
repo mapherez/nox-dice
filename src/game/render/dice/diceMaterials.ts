@@ -1,16 +1,16 @@
-export const DICE_MATERIAL_THEME = 'obsidian-and-bone';
+export const DICE_MATERIAL_THEME = 'obsidian-gold';
 
 export const DICE_COLORS = {
-  bone: '#d8c7a6',
-  boneShadow: '#887762',
-  lockedBone: '#6f6255',
-  obsidian: '#12171c',
-  obsidianEdge: '#35434c',
-  pip: '#17100d',
-  obsidianPip: '#9ff7ff',
-  selectedPip: '#03161a',
-  selectedGlow: '#73ecff',
-  scoringGlow: '#f6c963',
-  lockedGlow: '#7d6d60',
-  hotDiceGlow: '#f05252',
+  bone: '#101113',
+  boneShadow: '#050506',
+  lockedBone: '#1d1914',
+  obsidian: '#0d1114',
+  obsidianEdge: '#5f5035',
+  pip: '#d9c6a1',
+  obsidianPip: '#f4dc9a',
+  selectedPip: '#fff0b8',
+  selectedGlow: '#f29a2e',
+  scoringGlow: '#d6a43b',
+  lockedGlow: '#806735',
+  hotDiceGlow: '#ef6b2e',
 } as const;

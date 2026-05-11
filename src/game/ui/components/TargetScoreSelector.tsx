@@ -7,7 +7,7 @@ type TargetScoreSelectorProps = {
 export function TargetScoreSelector({ presets, value, onChange }: TargetScoreSelectorProps) {
   return (
     <fieldset>
-      <legend className="nox-kicker text-stone-400">Target Score</legend>
+      <legend className="nox-kicker">Target Score</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {presets.map((targetScore) => (
           <button
@@ -19,10 +19,10 @@ export function TargetScoreSelector({ presets, value, onChange }: TargetScoreSel
             {targetScore}
           </button>
         ))}
-        <label className="flex items-center gap-2 text-sm text-stone-300">
+        <label className="flex items-center gap-2 text-sm text-[#d9c6a1]">
           Custom
           <input
-            className="w-28 rounded border border-stone-600 bg-black/50 px-3 py-2 text-stone-50 outline-none transition focus:border-cyan-200 focus:ring-1 focus:ring-cyan-200"
+            className="w-28 rounded-sm border-2 border-[#6f4a2a] bg-black/60 px-3 py-2 text-[#fff0c4] outline-none transition focus:border-[#d88a3d] focus:ring-1 focus:ring-[#d88a3d]"
             min={1}
             type="number"
             value={value}

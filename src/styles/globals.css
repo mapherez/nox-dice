@@ -3,13 +3,14 @@
 :root {
   color-scheme: dark;
   --nox-bg: #050405;
-  --nox-panel: rgba(5, 5, 6, 0.74);
-  --nox-panel-strong: rgba(10, 9, 10, 0.88);
-  --nox-border: rgba(120, 103, 84, 0.55);
-  --nox-cyan: #67e8f9;
-  --nox-gold: #d4af37;
-  --nox-crimson: #7f1d2d;
-  --nox-bone: #e2d1ad;
+  --nox-panel: rgba(8, 7, 7, 0.86);
+  --nox-panel-strong: rgba(12, 9, 8, 0.94);
+  --nox-border: rgba(111, 74, 42, 0.72);
+  --nox-cyan: #39b6c6;
+  --nox-gold: #d9c6a1;
+  --nox-amber: #d88a3d;
+  --nox-crimson: #6a1f1b;
+  --nox-bone: #d9c6a1;
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
@@ -33,36 +34,54 @@ button {
 
 .nox-menu-bg {
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(0deg, rgba(127, 29, 45, 0.05) 0 1px, transparent 1px 9px),
-    radial-gradient(circle at 22% 28%, rgba(103, 232, 249, 0.1), transparent 24%),
-    radial-gradient(circle at 82% 68%, rgba(127, 29, 45, 0.16), transparent 28%),
-    linear-gradient(135deg, #120d10 0%, #050405 52%, #0b0708 100%);
+    repeating-linear-gradient(90deg, rgba(255, 214, 150, 0.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(106, 31, 27, 0.08) 0 1px, transparent 1px 9px),
+    linear-gradient(135deg, #120d0a 0%, #050405 52%, #0b0706 100%);
+}
+
+.nox-menu-shade {
+  background:
+    radial-gradient(circle at 28% 40%, rgba(216, 138, 61, 0.18), transparent 30%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.48)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.18) 48%, rgba(0, 0, 0, 0.72));
+}
+
+.nox-backdrop-shade {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 18%, rgba(0, 0, 0, 0.18) 56%, rgba(0, 0, 0, 0.72)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.58));
+}
+
+.nox-game-screen {
+  image-rendering: pixelated;
 }
 
 .nox-panel {
   position: relative;
-  border: 1px solid var(--nox-border);
-  border-radius: 8px;
+  border: 2px solid var(--nox-border);
+  border-radius: 3px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 6px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 34%),
+    repeating-linear-gradient(90deg, rgba(217, 198, 161, 0.025) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, rgba(216, 138, 61, 0.065), transparent 34%),
     var(--nox-panel);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.42),
-    inset 1px 0 0 rgba(212, 175, 55, 0.08),
-    inset -1px 0 0 rgba(103, 232, 249, 0.05);
-  backdrop-filter: blur(10px);
+    0 0 0 1px rgba(0, 0, 0, 0.88),
+    0 0 0 4px rgba(28, 19, 14, 0.78),
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 226, 175, 0.1),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.58),
+    inset 1px 0 0 rgba(217, 198, 161, 0.06),
+    inset -1px 0 0 rgba(216, 138, 61, 0.08);
+  backdrop-filter: blur(5px);
 }
 
 .nox-panel::before {
   position: absolute;
-  inset: 0;
+  inset: 5px;
   border-radius: inherit;
   background:
-    linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent 18%, transparent 82%, rgba(103, 232, 249, 0.08)),
-    repeating-linear-gradient(45deg, transparent 0 7px, rgba(255, 255, 255, 0.018) 7px 8px);
+    linear-gradient(135deg, rgba(217, 198, 161, 0.12), transparent 18%, transparent 82%, rgba(216, 138, 61, 0.1)),
+    repeating-linear-gradient(45deg, transparent 0 7px, rgba(255, 226, 175, 0.018) 7px 8px);
   content: "";
   pointer-events: none;
 }
@@ -71,17 +90,22 @@ button {
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0;
+  color: var(--nox-gold);
 }
 
 .nox-button {
-  border: 1px solid rgba(214, 188, 117, 0.48);
-  border-radius: 6px;
+  border: 2px solid rgba(111, 74, 42, 0.86);
+  border-radius: 3px;
   padding: 0.65rem 1rem;
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
+  background:
+    linear-gradient(180deg, rgba(217, 198, 161, 0.08), rgba(0, 0, 0, 0)),
+    #140f0d;
+  color: var(--nox-gold);
   transition:
     transform 160ms ease,
     border-color 160ms ease,
@@ -89,8 +113,9 @@ button {
     color 160ms ease,
     box-shadow 160ms ease;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.34);
+    0 0 0 1px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 226, 175, 0.14),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.48);
 }
 
 .nox-button:hover:not(:disabled) {
@@ -98,21 +123,28 @@ button {
 }
 
 .nox-button-primary {
-  border-color: var(--nox-cyan);
-  background: var(--nox-cyan);
-  color: #031316;
-  box-shadow: 0 0 24px rgba(103, 232, 249, 0.22);
+  border-color: #a4552a;
+  background:
+    linear-gradient(180deg, rgba(255, 205, 122, 0.18), rgba(0, 0, 0, 0)),
+    #6a1f1b;
+  color: #fff0c4;
+  box-shadow:
+    0 0 20px rgba(216, 138, 61, 0.28),
+    inset 0 1px 0 rgba(255, 226, 175, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.46);
 }
 
 .nox-button-secondary {
-  border-color: rgba(214, 188, 117, 0.5);
-  background: rgba(0, 0, 0, 0.34);
-  color: #f5f5f4;
+  border-color: rgba(111, 74, 42, 0.78);
+  background:
+    linear-gradient(180deg, rgba(217, 198, 161, 0.07), rgba(0, 0, 0, 0)),
+    rgba(8, 7, 7, 0.78);
+  color: var(--nox-gold);
 }
 
 .nox-button-secondary:hover:not(:disabled) {
-  border-color: var(--nox-cyan);
-  color: #cffafe;
+  border-color: var(--nox-amber);
+  color: #fff0c4;
 }
 
 .nox-button:disabled {
@@ -124,23 +156,23 @@ button {
 }
 
 .nox-mini-button {
-  border: 1px solid rgba(120, 113, 108, 0.72);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(111, 74, 42, 0.78);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.48);
   padding: 0.25rem 0.45rem;
-  color: #d6d3d1;
+  color: var(--nox-gold);
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   transition:
     border-color 160ms ease,
     color 160ms ease;
 }
 
 .nox-mini-button:hover {
-  border-color: var(--nox-cyan);
-  color: #cffafe;
+  border-color: var(--nox-amber);
+  color: #fff0c4;
 }
 
 .nox-icon-button {
@@ -148,23 +180,25 @@ button {
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 1px solid rgba(120, 113, 108, 0.8);
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.36);
-  color: #f5f5f4;
+  border: 2px solid rgba(111, 74, 42, 0.9);
+  border-radius: 2px;
+  background: #641c18;
+  color: #f7d7a1;
   font-weight: 900;
 }
 
 .nox-chip {
-  border: 1px solid rgba(120, 113, 108, 0.76);
-  border-radius: 5px;
-  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(111, 74, 42, 0.82);
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(217, 198, 161, 0.08), rgba(0, 0, 0, 0)),
+    rgba(8, 7, 7, 0.78);
   padding: 0.58rem 0.85rem;
-  color: #e7e5e4;
+  color: var(--nox-gold);
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   transition:
     border-color 160ms ease,
     background-color 160ms ease,
@@ -172,31 +206,38 @@ button {
 }
 
 .nox-chip:hover {
-  border-color: rgba(103, 232, 249, 0.8);
+  border-color: var(--nox-amber);
 }
 
 .nox-chip-active {
-  border-color: var(--nox-cyan);
-  background: var(--nox-cyan);
-  color: #031316;
+  border-color: #d88a3d;
+  background:
+    linear-gradient(180deg, rgba(255, 226, 175, 0.18), rgba(0, 0, 0, 0)),
+    #6a1f1b;
+  color: #fff0c4;
+  box-shadow:
+    0 0 16px rgba(216, 138, 61, 0.32),
+    inset 0 1px 0 rgba(255, 226, 175, 0.16);
 }
 
 .nox-event-badge {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 6px;
+  border: 2px solid rgba(111, 74, 42, 0.82);
+  border-radius: 3px;
   padding: 0.75rem 1.15rem;
-  background: rgba(0, 0, 0, 0.58);
-  color: #f5f5f4;
-  font-size: clamp(1.1rem, 3vw, 2rem);
+  background:
+    linear-gradient(180deg, rgba(216, 138, 61, 0.1), rgba(0, 0, 0, 0)),
+    rgba(8, 7, 7, 0.84);
+  color: #fff0c4;
+  font-size: 1.45rem;
   font-weight: 950;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   box-shadow: 0 0 36px rgba(0, 0, 0, 0.4);
 }
 
 .nox-event-bank {
-  color: #fde68a;
-  box-shadow: 0 0 34px rgba(212, 175, 55, 0.28);
+  color: #ffe4a8;
+  box-shadow: 0 0 34px rgba(216, 138, 61, 0.34);
 }
 
 .nox-event-bust {
@@ -205,13 +246,13 @@ button {
 }
 
 .nox-event-hot-dice {
-  color: #fca5a5;
-  box-shadow: 0 0 34px rgba(239, 68, 68, 0.34);
+  color: #ffc16f;
+  box-shadow: 0 0 34px rgba(239, 107, 46, 0.36);
 }
 
 .nox-event-win {
-  color: #cffafe;
-  box-shadow: 0 0 42px rgba(103, 232, 249, 0.36);
+  color: #fff0c4;
+  box-shadow: 0 0 42px rgba(216, 138, 61, 0.38);
 }
 
 @keyframes message-rise {

@@ -18,21 +18,21 @@ type TextureOptions = {
 
 export function createBoneDiceTexture(): Texture {
   return createDiceSurfaceTexture({
-    baseColor: '#d8c7a6',
-    chipColor: '#7d6650',
-    highlightColor: '#f2e4c5',
+    baseColor: '#0d1114',
+    chipColor: '#6f4a1b',
+    highlightColor: '#352a1c',
     seed: 103,
-    shadowColor: '#a48b68',
+    shadowColor: '#030405',
   });
 }
 
 export function createObsidianDiceTexture(): Texture {
   return createDiceSurfaceTexture({
-    baseColor: '#11161b',
-    chipColor: '#020405',
-    highlightColor: '#3a4652',
+    baseColor: '#0b0f12',
+    chipColor: '#7a5a28',
+    highlightColor: '#3b3021',
     seed: 211,
-    shadowColor: '#080a0f',
+    shadowColor: '#020304',
   });
 }
 

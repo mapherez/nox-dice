@@ -17,12 +17,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   } = useSettingsStore();
 
   return (
-    <div className="fixed inset-0 z-30 grid place-items-center bg-black/75 px-4 backdrop-blur-sm">
-      <section className="nox-panel w-full max-w-lg p-6 shadow-2xl shadow-cyan-950/30">
+    <div className="fixed inset-0 z-30 grid place-items-center bg-black/78 px-4 backdrop-blur-sm">
+      <section className="nox-panel w-full max-w-3xl p-6 shadow-2xl shadow-black/70">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="nox-kicker">Table Settings</p>
-            <h2 className="mt-2 text-3xl font-bold text-stone-50">Controls</h2>
+            <h2 className="mt-2 text-4xl font-black text-[#d9c6a1]">Controls</h2>
           </div>
           <button className="nox-icon-button" type="button" onClick={onClose} aria-label="Close settings">
             X
@@ -53,15 +53,15 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
             </div>
           </fieldset>
 
-          <label className="flex items-center justify-between gap-4 rounded border border-stone-700/80 bg-black/30 px-4 py-3 text-sm text-stone-200">
+          <label className="flex items-center justify-between gap-4 rounded-sm border border-[#6f4a2a]/80 bg-black/40 px-4 py-3 text-sm text-[#d9c6a1]">
             <span>
-              <span className="block font-semibold text-stone-50">Reduced Motion</span>
-              <span className="text-stone-400">Limit non-essential motion effects.</span>
+              <span className="block font-semibold text-[#ffe4a8]">Reduced Motion</span>
+              <span className="text-[#b99a65]">Limit non-essential motion effects.</span>
             </span>
             <input
               aria-label="Reduced Motion"
               checked={reducedMotion}
-              className="h-5 w-5 accent-cyan-300"
+              className="h-5 w-5 accent-[#d88a3d]"
               type="checkbox"
               onChange={(event) => setReducedMotion(event.target.checked)}
             />
@@ -85,7 +85,7 @@ function RangeSetting({ label, value, onChange }: RangeSettingProps) {
       <div className="mt-3 flex items-center gap-3">
         <input
           aria-label={label}
-          className="w-full accent-cyan-300"
+        className="w-full accent-[#d88a3d]"
           max={1}
           min={0}
           step={0.05}
@@ -93,7 +93,7 @@ function RangeSetting({ label, value, onChange }: RangeSettingProps) {
           value={value}
           onChange={(event) => onChange(Number(event.target.value))}
         />
-        <span className="w-12 text-right text-sm font-semibold text-stone-200">
+        <span className="w-12 text-right text-sm font-semibold text-[#fff0c4]">
           {Math.round(value * 100)}
         </span>
       </div>

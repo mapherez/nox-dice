@@ -27,8 +27,12 @@ export function GameCanvas({
     <Canvas
       camera={{ position: [0, 5.8, 7.2], fov: 42 }}
       dpr={[1, 1.5]}
-      gl={{ antialias: false, preserveDrawingBuffer: true }}
+      gl={{ alpha: true, antialias: false, preserveDrawingBuffer: true }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0);
+      }}
       shadows
+      style={{ background: 'transparent' }}
     >
       <DiceTableScene
         activePlayer={activePlayer}

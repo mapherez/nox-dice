@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import gameBackgroundUrl from '../../../assets/ui/game-background-generated.png';
 import { noxAudio } from '../../audio/audioEngine';
 import { playRollAudio, useGameAudioFeedback } from '../../audio/useGameAudioFeedback';
 import { decideCpuAction } from '../../ai/cpuDecisionEngine';
@@ -165,8 +166,15 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#060506] text-stone-100">
-      <div className="absolute inset-0">
+    <main className="nox-game-screen relative min-h-screen overflow-hidden bg-[#060506] text-stone-100">
+      <img
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+        src={gameBackgroundUrl}
+      />
+      <div className="nox-backdrop-shade absolute inset-0" />
+      <div className="absolute inset-0 z-[1]">
         <GameCanvas
           activePlayer={state.turn.activePlayer}
           animationSpeed={animationSpeed}
@@ -186,8 +194,8 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
             score={state.players.human.totalScore}
           />
           <div className="nox-panel px-3 py-2 text-center shadow-lg shadow-black/30 sm:px-5 sm:py-3">
-            <p className="nox-kicker text-stone-400">Target</p>
-            <p className="text-xl font-bold text-cyan-200 sm:text-2xl">{state.targetScore}</p>
+            <p className="nox-kicker">Target</p>
+            <p className="text-xl font-bold text-[#fff0c4] sm:text-2xl">{state.targetScore}</p>
             <div className="mt-2 flex justify-center gap-2">
               <button className="nox-mini-button" type="button" onClick={() => setOpenModal('rules')}>
                 Rules
@@ -205,10 +213,10 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
           />
         </header>
 
-        <section className="pointer-events-auto mx-auto mb-2 w-full max-w-5xl rounded border border-stone-700/80 bg-black/70 p-2 text-center shadow-2xl shadow-black/40 backdrop-blur-sm sm:p-4">
+        <section className="nox-panel pointer-events-auto mx-auto mb-2 w-full max-w-5xl p-2 text-center shadow-2xl shadow-black/50 sm:p-4">
           <div className="grid grid-cols-3 gap-2 text-left sm:gap-3">
             <div>
-              <p className="text-[0.65rem] uppercase tracking-[0.18em] text-stone-400 sm:text-xs sm:tracking-[0.22em]">
+              <p className="text-[0.65rem] uppercase text-[#b99a65] sm:text-xs">
                 Active
               </p>
               <p className="mt-1 text-lg font-semibold text-stone-50 sm:text-xl" data-testid="active-player">
@@ -216,15 +224,15 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
               </p>
             </div>
             <div>
-              <p className="text-[0.65rem] uppercase tracking-[0.18em] text-stone-400 sm:text-xs sm:tracking-[0.22em]">
+              <p className="text-[0.65rem] uppercase text-[#b99a65] sm:text-xs">
                 Turn Score
               </p>
-              <p className="mt-1 text-lg font-semibold text-cyan-200 sm:text-xl" data-testid="turn-score">
+              <p className="mt-1 text-lg font-semibold text-[#ffe4a8] sm:text-xl" data-testid="turn-score">
                 {state.turn.temporaryScore}
               </p>
             </div>
             <div>
-              <p className="text-[0.65rem] uppercase tracking-[0.18em] text-stone-400 sm:text-xs sm:tracking-[0.22em]">
+              <p className="text-[0.65rem] uppercase text-[#b99a65] sm:text-xs">
                 Active Dice
               </p>
               <p className="mt-1 text-lg font-semibold text-stone-50 sm:text-xl" data-testid="active-dice-count">
@@ -233,7 +241,7 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
             </div>
           </div>
 
-          <div className="mt-3 rounded border border-stone-800 bg-stone-950/70 p-3">
+          <div className="mt-3 rounded-sm border border-[#6f4a2a]/70 bg-[#080707]/80 p-3 shadow-inner shadow-black/60">
             <div className="flex flex-wrap items-center justify-between gap-3 text-left">
               <div>
                 <h2 className="text-lg font-semibold text-stone-50">Dice Roll</h2>
@@ -243,7 +251,7 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
                     : cpuIntent}
                 </p>
               </div>
-              <p className="text-xs uppercase tracking-[0.2em] text-stone-500">
+              <p className="text-xs uppercase text-[#8c7350]">
                 Difficulty: {config.difficulty}
               </p>
             </div>

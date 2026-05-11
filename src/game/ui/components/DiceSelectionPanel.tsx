@@ -18,7 +18,7 @@ export function DiceSelectionPanel({
 
   if (dice.length === 0) {
     return (
-      <div className="mt-5 rounded border border-dashed border-stone-700 bg-black/20 px-4 py-8 text-center text-stone-400">
+      <div className="mt-5 rounded-sm border border-dashed border-[#6f4a2a]/70 bg-black/35 px-4 py-8 text-center text-[#9c8564]">
         Roll the active dice to begin the turn.
       </div>
     );
@@ -33,13 +33,13 @@ export function DiceSelectionPanel({
           <button
             key={die.id}
             aria-pressed={die.selected}
-            className={`h-14 rounded border text-xl font-black shadow-inner shadow-black/50 transition ${
+            className={`h-14 rounded-sm border-2 text-xl font-black shadow-inner shadow-black/60 transition ${
               die.selected
-                ? 'border-cyan-100 bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950'
+                ? 'border-[#f29a2e] bg-[#261106] text-[#fff0b8] shadow-lg shadow-orange-950'
                 : canPotentiallyScore
-                  ? 'border-amber-300/80 bg-stone-900/90 text-amber-100'
-                  : 'border-stone-700 bg-stone-950/90 text-stone-500'
-            } ${canSelect && !die.locked ? 'hover:-translate-y-0.5 hover:border-cyan-100' : 'cursor-default'}`}
+                  ? 'border-[#8f642e] bg-[#0b0e10]/95 text-[#f4dc9a]'
+                  : 'border-[#342b20] bg-[#070707]/95 text-[#6f6250]'
+            } ${canSelect && !die.locked ? 'hover:-translate-y-0.5 hover:border-[#f29a2e]' : 'cursor-default'}`}
             data-testid={`die-${index}`}
             disabled={!canSelect || die.locked || activePlayer === 'cpu'}
             type="button"

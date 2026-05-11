@@ -15,7 +15,7 @@ const LABELS: Record<Difficulty, string> = {
 export function DifficultySelector({ value, onChange }: DifficultySelectorProps) {
   return (
     <fieldset>
-      <legend className="nox-kicker text-stone-400">Difficulty</legend>
+      <legend className="nox-kicker">Difficulty</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {DIFFICULTIES.map((difficulty) => (
           <button

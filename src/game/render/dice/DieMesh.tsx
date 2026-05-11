@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { Group, MeshStandardMaterial } from 'three';
 import type { Die, PlayerId } from '../../core/types';
 import { createBoneDiceTexture, createObsidianDiceTexture } from '../assets/proceduralTextures';
@@ -36,19 +36,15 @@ export function DieMesh({
   const [animationStartedAt, setAnimationStartedAt] = useState(() => performance.now());
   const pips = useMemo(() => getPipPositions(die.face), [die.face]);
   const isCpu = activePlayer === 'cpu';
-  const isObsidian = isCpu;
+  const isObsidian = true;
   const diceTexture = useMemo(
     () => (isObsidian ? createObsidianDiceTexture() : createBoneDiceTexture()),
     [isObsidian],
   );
   const hotDiceGlow = visualEvent === 'hot-dice' && !die.locked;
-  const pipColor = die.selected
-    ? DICE_COLORS.selectedPip
-    : isObsidian
-      ? DICE_COLORS.obsidianPip
-      : DICE_COLORS.pip;
-  const pipEmissive = die.selected || isObsidian || hotDiceGlow ? DICE_COLORS.selectedGlow : '#000000';
-  const pipEmissiveIntensity = die.selected ? 0.65 : isObsidian ? 0.42 : hotDiceGlow ? 0.55 : 0;
+  const pipColor = die.selected ? DICE_COLORS.selectedPip : DICE_COLORS.obsidianPip;
+  const pipEmissive = die.selected || hotDiceGlow ? DICE_COLORS.selectedGlow : '#6f4a1b';
+  const pipEmissiveIntensity = die.selected ? 0.62 : hotDiceGlow ? 0.55 : 0.22;
 
   useEffect(() => {
     setAnimationStartedAt(performance.now());
@@ -95,7 +91,7 @@ export function DieMesh({
       >
         <boxGeometry args={[DICE_SIZE, DICE_SIZE, DICE_SIZE]} />
         <meshStandardMaterial
-          color={die.locked ? (isObsidian ? '#9ca3af' : '#b7aa91') : '#ffffff'}
+          color={die.locked ? '#201a14' : '#0d1114'}
           emissive={
             hotDiceGlow
               ? DICE_COLORS.hotDiceGlow
@@ -105,13 +101,25 @@ export function DieMesh({
                   ? DICE_COLORS.lockedGlow
                   : '#000000'
           }
-          emissiveIntensity={hotDiceGlow ? 0.26 : die.selected ? (isObsidian ? 0.08 : 0.18) : die.locked ? 0.08 : 0}
+          emissiveIntensity={hotDiceGlow ? 0.28 : die.selected ? 0.16 : die.locked ? 0.08 : 0}
           flatShading
           map={diceTexture}
-          metalness={isObsidian ? 0.18 : 0.02}
-          roughness={isObsidian ? 0.54 : 0.82}
+          metalness={0.24}
+          roughness={0.62}
         />
       </mesh>
+
+      {(die.selected || hotDiceGlow) && (
+        <mesh>
+          <boxGeometry args={[DICE_SIZE + 0.035, DICE_SIZE + 0.035, DICE_SIZE + 0.035]} />
+          <meshBasicMaterial
+            color={DICE_COLORS.selectedGlow}
+            transparent
+            opacity={hotDiceGlow ? 0.42 : 0.68}
+            wireframe
+          />
+        </mesh>
+      )}
 
       {pips.map(([x, z], index) => (
         <mesh
@@ -132,38 +140,87 @@ export function DieMesh({
       <RuneEtchings hotDiceGlow={hotDiceGlow} isObsidian={isObsidian} selected={die.selected} />
 
       {(die.selected || die.locked || canSelect || isCpu || hotDiceGlow) && (
-        <mesh position={[0, -DICE_HALF_SIZE - 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.54, 0.018, 4, 28]} />
-          <meshStandardMaterial
-            ref={ringMaterialRef}
-            color={
-              hotDiceGlow
-                ? DICE_COLORS.hotDiceGlow
-                : die.selected
-                ? DICE_COLORS.selectedGlow
-                : die.locked
-                  ? DICE_COLORS.lockedGlow
-                  : isCpu
-                    ? '#9f2b3f'
-                    : DICE_COLORS.scoringGlow
-            }
-            emissive={
-              hotDiceGlow
-                ? DICE_COLORS.hotDiceGlow
-                : die.selected
-                ? DICE_COLORS.selectedGlow
-                : die.locked
-                  ? DICE_COLORS.lockedGlow
-                  : isCpu
-                    ? '#9f2b3f'
-                    : DICE_COLORS.scoringGlow
-            }
-            emissiveIntensity={die.selected || hotDiceGlow ? 1.2 : 0.55}
-            transparent
-            opacity={die.selected || hotDiceGlow ? 0.92 : 0.45}
-          />
-        </mesh>
+        <SelectionRuneRing
+          hotDiceGlow={hotDiceGlow}
+          isCpu={isCpu}
+          locked={die.locked}
+          materialRef={ringMaterialRef}
+          selected={die.selected}
+        />
       )}
+    </group>
+  );
+}
+
+function SelectionRuneRing({
+  hotDiceGlow,
+  isCpu,
+  locked,
+  materialRef,
+  selected,
+}: {
+  hotDiceGlow: boolean;
+  isCpu: boolean;
+  locked: boolean;
+  materialRef: RefObject<MeshStandardMaterial | null>;
+  selected: boolean;
+}) {
+  const color = hotDiceGlow
+    ? DICE_COLORS.hotDiceGlow
+    : selected
+      ? DICE_COLORS.selectedGlow
+      : locked
+        ? DICE_COLORS.lockedGlow
+        : isCpu
+          ? '#8f3f22'
+          : DICE_COLORS.scoringGlow;
+  const strong = selected || hotDiceGlow;
+
+  return (
+    <group position={[0, -DICE_HALF_SIZE - 0.018, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh>
+        <torusGeometry args={[0.55, strong ? 0.02 : 0.014, 4, 32]} />
+        <meshStandardMaterial
+          ref={materialRef}
+          color={color}
+          emissive={color}
+          emissiveIntensity={strong ? 1.35 : 0.55}
+          transparent
+          opacity={strong ? 0.9 : 0.42}
+        />
+      </mesh>
+      {strong ? (
+        <>
+          <mesh>
+            <torusGeometry args={[0.67, 0.01, 4, 36]} />
+            <meshStandardMaterial
+              color={color}
+              emissive={color}
+              emissiveIntensity={0.9}
+              transparent
+              opacity={0.72}
+            />
+          </mesh>
+          {Array.from({ length: 12 }, (_, index) => {
+            const angle = (index / 12) * Math.PI * 2;
+            const x = Math.cos(angle) * 0.67;
+            const y = Math.sin(angle) * 0.67;
+
+            return (
+              <mesh key={index} position={[x, y, 0.004]} rotation={[0, 0, angle]}>
+                <boxGeometry args={[0.105, 0.018, 0.01]} />
+                <meshStandardMaterial
+                  color={color}
+                  emissive={color}
+                  emissiveIntensity={1.1}
+                  transparent
+                  opacity={0.72}
+                />
+              </mesh>
+            );
+          })}
+        </>
+      ) : null}
     </group>
   );
 }

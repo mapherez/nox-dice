@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import gameBackgroundUrl from '../../../assets/ui/game-background-generated.png';
 import type { Difficulty } from '../../core/types';
 import { TARGET_SCORE_PRESETS } from '../../data/targetScores';
 import { DifficultySelector } from '../components/DifficultySelector';
@@ -24,15 +25,22 @@ export function MainMenu({
   const [openModal, setOpenModal] = useState<'rules' | 'settings' | null>(null);
 
   return (
-    <main className="nox-menu-bg min-h-screen overflow-hidden text-stone-100">
-      <section className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-5 py-8">
+    <main className="nox-menu-bg relative min-h-screen overflow-hidden text-stone-100">
+      <img
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+        src={gameBackgroundUrl}
+      />
+      <div className="nox-menu-shade absolute inset-0" />
+      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-5 py-8">
         <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
-            <p className="nox-kicker text-cyan-200">Cursed Tavern Dice</p>
-            <h1 className="mt-4 text-6xl font-black tracking-normal text-stone-50 drop-shadow-[0_0_26px_rgba(103,232,249,0.22)] md:text-8xl">
+            <p className="nox-kicker">Cursed Tavern Dice</p>
+            <h1 className="mt-4 text-6xl font-black tracking-normal text-[#d9c6a1] drop-shadow-[0_0_24px_rgba(216,138,61,0.28)] md:text-8xl">
               NoX Dice
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-stone-300">
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#d9c6a1]">
               Bank points against a fair CPU opponent, or risk the turn score on another
               throw across the rune-lit table.
             </p>
@@ -53,7 +61,7 @@ export function MainMenu({
           <div className="nox-panel p-5 text-left shadow-2xl shadow-black/50">
             <div className="mb-5 border-b border-stone-700/60 pb-4">
               <p className="nox-kicker">Match Setup</p>
-              <p className="mt-2 text-sm text-stone-400">
+              <p className="mt-2 text-sm text-[#b99a65]">
                 Choose a target and CPU temperament before sitting at the table.
               </p>
             </div>

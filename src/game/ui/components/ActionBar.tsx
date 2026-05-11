@@ -32,8 +32,8 @@ export function ActionBar({
       <button
         className={`nox-button disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500 ${
           selectionCanScore
-            ? 'border-amber-300 bg-amber-300 text-slate-950 hover:bg-amber-200'
-            : 'border-red-900 bg-red-950 text-stone-100 hover:bg-red-900'
+            ? 'border-[#d88a3d] bg-[#b85a2b] text-[#fff0c4] hover:bg-[#d07131]'
+            : 'border-[#6a1f1b] bg-[#2a0d0b] text-[#d9c6a1] hover:bg-[#451311]'
         }`}
         disabled={!canConfirm}
         type="button"
@@ -42,7 +42,7 @@ export function ActionBar({
         Confirm Selection
       </button>
       <button
-        className="nox-button border-emerald-300 bg-emerald-300 text-slate-950 hover:bg-emerald-200 disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500"
+        className="nox-button border-[#d9c6a1] bg-[#6f4a1b] text-[#fff0c4] hover:bg-[#8b5e22] disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500"
         disabled={!canBank}
         type="button"
         onClick={onBank}
