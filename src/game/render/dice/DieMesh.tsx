@@ -1,8 +1,9 @@
 import { useFrame } from '@react-three/fiber';
+import { useLoader } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import type { Group, MeshStandardMaterial } from 'three';
+import { NearestFilter, SRGBColorSpace, TextureLoader, type Group, type MeshStandardMaterial } from 'three';
+import obsidianDiceFaceUrl from '../../../assets/textures/obsidian-dice-face.png';
 import type { Die, PlayerId } from '../../core/types';
-import { createBoneDiceTexture, createObsidianDiceTexture } from '../assets/proceduralTextures';
 import { getDiceSettleDurationMs } from '../../settings/animationTiming';
 import type { AnimationSpeed } from '../../store/useSettingsStore';
 import { DICE_COLORS } from './diceMaterials';
@@ -37,14 +38,18 @@ export function DieMesh({
   const pips = useMemo(() => getPipPositions(die.face), [die.face]);
   const isCpu = activePlayer === 'cpu';
   const isObsidian = true;
-  const diceTexture = useMemo(
-    () => (isObsidian ? createObsidianDiceTexture() : createBoneDiceTexture()),
-    [isObsidian],
-  );
+  const diceTexture = useLoader(TextureLoader, obsidianDiceFaceUrl);
   const hotDiceGlow = visualEvent === 'hot-dice' && !die.locked;
   const pipColor = die.selected ? DICE_COLORS.selectedPip : DICE_COLORS.obsidianPip;
   const pipEmissive = die.selected || hotDiceGlow ? DICE_COLORS.selectedGlow : '#6f4a1b';
   const pipEmissiveIntensity = die.selected ? 0.62 : hotDiceGlow ? 0.55 : 0.22;
+
+  useEffect(() => {
+    diceTexture.colorSpace = SRGBColorSpace;
+    diceTexture.magFilter = NearestFilter;
+    diceTexture.minFilter = NearestFilter;
+    diceTexture.needsUpdate = true;
+  }, [diceTexture]);
 
   useEffect(() => {
     setAnimationStartedAt(performance.now());
@@ -91,7 +96,7 @@ export function DieMesh({
       >
         <boxGeometry args={[DICE_SIZE, DICE_SIZE, DICE_SIZE]} />
         <meshStandardMaterial
-          color={die.locked ? '#201a14' : '#0d1114'}
+          color={die.locked ? '#8f806b' : '#ffffff'}
           emissive={
             hotDiceGlow
               ? DICE_COLORS.hotDiceGlow
@@ -121,20 +126,27 @@ export function DieMesh({
         </mesh>
       )}
 
-      {pips.map(([x, z], index) => (
-        <mesh
-          key={`${die.face}-${index}`}
-          position={[x, DICE_HALF_SIZE + 0.006, z]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <circleGeometry args={[PIP_RADIUS, 10]} />
-          <meshStandardMaterial
-            color={pipColor}
-            emissive={pipEmissive}
-            emissiveIntensity={pipEmissiveIntensity}
-          />
-        </mesh>
-      ))}
+      <FacePips
+        color={pipColor}
+        emissive={pipEmissive}
+        emissiveIntensity={pipEmissiveIntensity}
+        pips={pips}
+        side="top"
+      />
+      <FacePips
+        color={pipColor}
+        emissive={pipEmissive}
+        emissiveIntensity={pipEmissiveIntensity * 0.74}
+        pips={pips}
+        side="front"
+      />
+      <FacePips
+        color={pipColor}
+        emissive={pipEmissive}
+        emissiveIntensity={pipEmissiveIntensity * 0.6}
+        pips={pips}
+        side="right"
+      />
 
       <WornEdgeMarks isObsidian={isObsidian} />
       <RuneEtchings hotDiceGlow={hotDiceGlow} isObsidian={isObsidian} selected={die.selected} />
@@ -149,6 +161,55 @@ export function DieMesh({
         />
       )}
     </group>
+  );
+}
+
+function FacePips({
+  color,
+  emissive,
+  emissiveIntensity,
+  pips,
+  side,
+}: {
+  color: string;
+  emissive: string;
+  emissiveIntensity: number;
+  pips: Array<[number, number]>;
+  side: 'top' | 'front' | 'right';
+}) {
+  const radius = side === 'top' ? PIP_RADIUS : PIP_RADIUS * 0.72;
+
+  return (
+    <>
+      {pips.map(([first, second], index) => {
+        const transform =
+          side === 'top'
+            ? {
+                position: [first, DICE_HALF_SIZE + 0.007, second] as [number, number, number],
+                rotation: [-Math.PI / 2, 0, 0] as [number, number, number],
+              }
+            : side === 'front'
+              ? {
+                  position: [first, second, DICE_HALF_SIZE + 0.007] as [number, number, number],
+                  rotation: [0, 0, 0] as [number, number, number],
+                }
+              : {
+                  position: [DICE_HALF_SIZE + 0.007, second, first] as [number, number, number],
+                  rotation: [0, Math.PI / 2, 0] as [number, number, number],
+                };
+
+        return (
+          <mesh key={`${side}-${index}`} position={transform.position} rotation={transform.rotation}>
+            <circleGeometry args={[radius, 10]} />
+            <meshStandardMaterial
+              color={color}
+              emissive={emissive}
+              emissiveIntensity={emissiveIntensity}
+            />
+          </mesh>
+        );
+      })}
+    </>
   );
 }
 

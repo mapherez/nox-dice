@@ -25,7 +25,7 @@ export function DiceSelectionPanel({
   }
 
   return (
-    <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Current roll">
+    <div className="nox-hud-interactive pointer-events-auto mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Current roll">
       {dice.map((die, index) => {
         const canPotentiallyScore = potentialScoringDieIds.has(die.id);
 
@@ -33,13 +33,13 @@ export function DiceSelectionPanel({
           <button
             key={die.id}
             aria-pressed={die.selected}
-            className={`h-14 rounded-sm border-2 text-xl font-black shadow-inner shadow-black/60 transition ${
+            className={`nox-die-button h-14 text-xl font-black transition ${
               die.selected
-                ? 'border-[#f29a2e] bg-[#261106] text-[#fff0b8] shadow-lg shadow-orange-950'
+                ? 'nox-die-selected text-[#fff0b8]'
                 : canPotentiallyScore
-                  ? 'border-[#8f642e] bg-[#0b0e10]/95 text-[#f4dc9a]'
-                  : 'border-[#342b20] bg-[#070707]/95 text-[#6f6250]'
-            } ${canSelect && !die.locked ? 'hover:-translate-y-0.5 hover:border-[#f29a2e]' : 'cursor-default'}`}
+                  ? 'nox-die-scoring text-[#f4dc9a]'
+                  : 'nox-die-inert text-[#6f6250]'
+            } ${canSelect && !die.locked ? 'hover:-translate-y-0.5' : 'cursor-default'}`}
             data-testid={`die-${index}`}
             disabled={!canSelect || die.locked || activePlayer === 'cpu'}
             type="button"

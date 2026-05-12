@@ -26,7 +26,7 @@ export function DiceGroup({
   const startX = -((dice.length - 1) * DICE_SPACING) / 2;
 
   return (
-    <group position={[0, 0.5, -0.15]}>
+    <group position={[0, 0.58, -0.92]}>
       {dice.map((die, index) => {
         const lockedOffset = die.locked ? 0.95 : 0;
         const selectedLift = die.selected ? 0.28 : 0;

@@ -5,11 +5,11 @@ type RulesModalProps = {
 export function RulesModal({ onClose }: RulesModalProps) {
   return (
     <div className="fixed inset-0 z-30 grid place-items-center bg-black/78 px-4 backdrop-blur-sm">
-      <section className="nox-panel w-full max-w-4xl p-6 shadow-2xl shadow-black/70">
+      <section className="nox-panel nox-ornate-panel w-full max-w-4xl p-6 shadow-2xl shadow-black/70">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="nox-kicker">Tavern Rules</p>
-            <h2 className="mt-2 text-4xl font-black text-[#d9c6a1]">NoX Dice</h2>
+            <h2 className="nox-title mt-2 text-4xl font-black text-[#d9c6a1]">NoX Dice</h2>
           </div>
           <button className="nox-icon-button" type="button" onClick={onClose} aria-label="Close rules">
             X

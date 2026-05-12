@@ -18,11 +18,11 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
   return (
     <div className="fixed inset-0 z-30 grid place-items-center bg-black/78 px-4 backdrop-blur-sm">
-      <section className="nox-panel w-full max-w-3xl p-6 shadow-2xl shadow-black/70">
+      <section className="nox-panel nox-ornate-panel w-full max-w-3xl p-6 shadow-2xl shadow-black/70">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="nox-kicker">Table Settings</p>
-            <h2 className="mt-2 text-4xl font-black text-[#d9c6a1]">Controls</h2>
+            <h2 className="nox-title mt-2 text-4xl font-black text-[#d9c6a1]">Controls</h2>
           </div>
           <button className="nox-icon-button" type="button" onClick={onClose} aria-label="Close settings">
             X
@@ -32,10 +32,11 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
         <div className="mt-6 grid gap-5 text-left">
           <RangeSetting
             label="Music Volume"
+            tone="music"
             value={musicVolume}
             onChange={setMusicVolume}
           />
-          <RangeSetting label="SFX Volume" value={sfxVolume} onChange={setSfxVolume} />
+          <RangeSetting label="SFX Volume" tone="sfx" value={sfxVolume} onChange={setSfxVolume} />
 
           <fieldset>
             <legend className="nox-kicker">Animation Speed</legend>
@@ -61,7 +62,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
             <input
               aria-label="Reduced Motion"
               checked={reducedMotion}
-              className="h-5 w-5 accent-[#d88a3d]"
+              className="nox-checkbox"
               type="checkbox"
               onChange={(event) => setReducedMotion(event.target.checked)}
             />
@@ -74,18 +75,19 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
 
 type RangeSettingProps = {
   label: string;
+  tone: 'music' | 'sfx';
   value: number;
   onChange: (value: number) => void;
 };
 
-function RangeSetting({ label, value, onChange }: RangeSettingProps) {
+function RangeSetting({ label, tone, value, onChange }: RangeSettingProps) {
   return (
     <label className="block">
       <span className="nox-kicker">{label}</span>
       <div className="mt-3 flex items-center gap-3">
         <input
           aria-label={label}
-        className="w-full accent-[#d88a3d]"
+          className={`nox-range ${tone === 'sfx' ? 'nox-range-sfx' : ''}`}
           max={1}
           min={0}
           step={0.05}

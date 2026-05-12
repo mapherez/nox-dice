@@ -20,9 +20,9 @@ export function ActionBar({
   selectionCanScore,
 }: ActionBarProps) {
   return (
-    <div className="mt-3 flex flex-wrap justify-center gap-2">
+    <div className="nox-hud-interactive pointer-events-auto mt-3 flex flex-wrap justify-center gap-2">
       <button
-        className="nox-button nox-button-primary disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500"
+        className="nox-button nox-button-primary disabled:cursor-not-allowed"
         disabled={!canRoll}
         type="button"
         onClick={onRoll}
@@ -30,10 +30,8 @@ export function ActionBar({
         Roll Dice
       </button>
       <button
-        className={`nox-button disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500 ${
-          selectionCanScore
-            ? 'border-[#d88a3d] bg-[#b85a2b] text-[#fff0c4] hover:bg-[#d07131]'
-            : 'border-[#6a1f1b] bg-[#2a0d0b] text-[#d9c6a1] hover:bg-[#451311]'
+        className={`nox-button disabled:cursor-not-allowed ${
+          selectionCanScore ? 'nox-button-confirm' : 'nox-button-danger'
         }`}
         disabled={!canConfirm}
         type="button"
@@ -42,7 +40,7 @@ export function ActionBar({
         Confirm Selection
       </button>
       <button
-        className="nox-button border-[#d9c6a1] bg-[#6f4a1b] text-[#fff0c4] hover:bg-[#8b5e22] disabled:cursor-not-allowed disabled:border-stone-700 disabled:bg-stone-800 disabled:text-stone-500"
+        className="nox-button nox-button-confirm disabled:cursor-not-allowed"
         disabled={!canBank}
         type="button"
         onClick={onBank}

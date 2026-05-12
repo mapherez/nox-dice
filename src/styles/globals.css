@@ -12,8 +12,7 @@
   --nox-crimson: #6a1f1b;
   --nox-bone: #d9c6a1;
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
+    "Palatino Linotype", "Book Antiqua", Georgia, serif;
   background: var(--nox-bg);
 }
 
@@ -26,6 +25,11 @@ body {
 button,
 input {
   font: inherit;
+}
+
+input[type="number"] {
+  font-family:
+    "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
 button {
@@ -54,6 +58,16 @@ button {
 
 .nox-game-screen {
   image-rendering: pixelated;
+}
+
+.nox-hud-pass-through,
+.nox-hud-pass-through * {
+  pointer-events: none;
+}
+
+.nox-hud-interactive,
+.nox-hud-interactive * {
+  pointer-events: auto;
 }
 
 .nox-panel {
@@ -86,6 +100,27 @@ button {
   pointer-events: none;
 }
 
+.nox-ornate-panel {
+  border: 24px solid transparent;
+  border-image-source: url("../assets/ui/generated/panel-frame-cropped.png");
+  border-image-slice: 118 112 86 112 fill;
+  border-image-width: 24px;
+  border-image-repeat: stretch;
+}
+
+.nox-score-frame {
+  border: 0;
+  background:
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+.nox-title {
+  font-family:
+    "Old English Text MT", "Cinzel Decorative", "Palatino Linotype", "Book Antiqua",
+    Georgia, serif;
+}
+
 .nox-kicker {
   font-size: 0.72rem;
   font-weight: 700;
@@ -95,16 +130,16 @@ button {
 }
 
 .nox-button {
-  border: 2px solid rgba(111, 74, 42, 0.86);
-  border-radius: 3px;
-  padding: 0.65rem 1rem;
+  min-height: 3.1rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.7rem 1.4rem;
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0;
   background:
-    linear-gradient(180deg, rgba(217, 198, 161, 0.08), rgba(0, 0, 0, 0)),
-    #140f0d;
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
   color: var(--nox-gold);
   transition:
     transform 160ms ease,
@@ -113,9 +148,8 @@ button {
     color 160ms ease,
     box-shadow 160ms ease;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.82),
-    inset 0 1px 0 rgba(255, 226, 175, 0.14),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.48);
+    0 9px 18px rgba(0, 0, 0, 0.34);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.82);
 }
 
 .nox-button:hover:not(:disabled) {
@@ -123,22 +157,17 @@ button {
 }
 
 .nox-button-primary {
-  border-color: #a4552a;
   background:
-    linear-gradient(180deg, rgba(255, 205, 122, 0.18), rgba(0, 0, 0, 0)),
-    #6a1f1b;
+    url("../assets/ui/generated/button-primary.png") center / 100% 100% no-repeat;
   color: #fff0c4;
   box-shadow:
     0 0 20px rgba(216, 138, 61, 0.28),
-    inset 0 1px 0 rgba(255, 226, 175, 0.18),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.46);
+    0 9px 18px rgba(0, 0, 0, 0.34);
 }
 
 .nox-button-secondary {
-  border-color: rgba(111, 74, 42, 0.78);
   background:
-    linear-gradient(180deg, rgba(217, 198, 161, 0.07), rgba(0, 0, 0, 0)),
-    rgba(8, 7, 7, 0.78);
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
   color: var(--nox-gold);
 }
 
@@ -148,18 +177,32 @@ button {
 }
 
 .nox-button:disabled {
-  border-color: rgba(87, 83, 78, 0.7) !important;
-  background: rgba(41, 37, 36, 0.78) !important;
+  background:
+    url("../assets/ui/generated/button-disabled.png") center / 100% 100% no-repeat !important;
   color: #78716c !important;
-  box-shadow: none !important;
   transform: none !important;
 }
 
+.nox-button-confirm {
+  background:
+    url("../assets/ui/generated/button-confirm.png") center / 100% 100% no-repeat;
+  color: #2a1608;
+  text-shadow: 0 1px 0 rgba(255, 232, 174, 0.42);
+}
+
+.nox-button-danger {
+  background:
+    url("../assets/ui/generated/button-primary.png") center / 100% 100% no-repeat;
+  color: #fff0c4;
+}
+
 .nox-mini-button {
-  border: 1px solid rgba(111, 74, 42, 0.78);
-  border-radius: 2px;
-  background: rgba(0, 0, 0, 0.48);
-  padding: 0.25rem 0.45rem;
+  min-height: 1.9rem;
+  border: 0;
+  border-radius: 0;
+  background:
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
+  padding: 0.25rem 0.7rem;
   color: var(--nox-gold);
   font-size: 0.68rem;
   font-weight: 800;
@@ -177,22 +220,23 @@ button {
 
 .nox-icon-button {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.4rem;
+  height: 2.4rem;
   place-items: center;
-  border: 2px solid rgba(111, 74, 42, 0.9);
-  border-radius: 2px;
-  background: #641c18;
+  border: 0;
+  border-radius: 0;
+  background:
+    url("../assets/ui/generated/button-primary.png") center / 100% 100% no-repeat;
   color: #f7d7a1;
   font-weight: 900;
 }
 
 .nox-chip {
-  border: 2px solid rgba(111, 74, 42, 0.82);
-  border-radius: 3px;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0;
   background:
-    linear-gradient(180deg, rgba(217, 198, 161, 0.08), rgba(0, 0, 0, 0)),
-    rgba(8, 7, 7, 0.78);
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
   padding: 0.58rem 0.85rem;
   color: var(--nox-gold);
   font-size: 0.8rem;
@@ -210,14 +254,122 @@ button {
 }
 
 .nox-chip-active {
-  border-color: #d88a3d;
   background:
-    linear-gradient(180deg, rgba(255, 226, 175, 0.18), rgba(0, 0, 0, 0)),
-    #6a1f1b;
+    url("../assets/ui/generated/button-primary.png") center / 100% 100% no-repeat;
   color: #fff0c4;
   box-shadow:
-    0 0 16px rgba(216, 138, 61, 0.32),
-    inset 0 1px 0 rgba(255, 226, 175, 0.16);
+    0 0 16px rgba(216, 138, 61, 0.32);
+}
+
+.nox-range {
+  width: 100%;
+  height: 2.65rem;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nox-range::-webkit-slider-runnable-track {
+  height: 2.35rem;
+  border: 0;
+  background:
+    url("../assets/ui/generated/slider-music-track.png") center / 100% 100% no-repeat;
+}
+
+.nox-range-sfx::-webkit-slider-runnable-track {
+  background:
+    url("../assets/ui/generated/slider-sfx-track.png") center / 100% 100% no-repeat;
+}
+
+.nox-range::-moz-range-track {
+  height: 2.35rem;
+  border: 0;
+  background:
+    url("../assets/ui/generated/slider-music-track.png") center / 100% 100% no-repeat;
+}
+
+.nox-range-sfx::-moz-range-track {
+  background:
+    url("../assets/ui/generated/slider-sfx-track.png") center / 100% 100% no-repeat;
+}
+
+.nox-range::-webkit-slider-thumb {
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: -0.43rem;
+  appearance: none;
+  border: 0;
+  background:
+    url("../assets/ui/generated/slider-thumb-skull.png") center / contain no-repeat;
+}
+
+.nox-range-sfx::-webkit-slider-thumb {
+  background:
+    url("../assets/ui/generated/slider-thumb-rune.png") center / contain no-repeat;
+}
+
+.nox-range::-moz-range-thumb {
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 0;
+  background:
+    url("../assets/ui/generated/slider-thumb-skull.png") center / contain no-repeat;
+}
+
+.nox-range-sfx::-moz-range-thumb {
+  background:
+    url("../assets/ui/generated/slider-thumb-rune.png") center / contain no-repeat;
+}
+
+.nox-checkbox {
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: 0 0 auto;
+  appearance: none;
+  background:
+    url("../assets/ui/generated/checkbox-empty.png") center / contain no-repeat;
+}
+
+.nox-checkbox:checked {
+  background:
+    url("../assets/ui/generated/checkbox-checked.png") center / contain no-repeat;
+}
+
+.nox-indicators {
+  display: flex;
+  gap: 0.18rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+
+.nox-indicator {
+  width: 1.05rem;
+  height: 1.05rem;
+  background:
+    url("../assets/ui/generated/indicator-empty.png") center / contain no-repeat;
+}
+
+.nox-indicator-filled {
+  background:
+    url("../assets/ui/generated/indicator-filled.png") center / contain no-repeat;
+}
+
+.nox-die-button {
+  border: 0;
+  background:
+    url("../assets/ui/generated/button-default.png") center / 100% 100% no-repeat;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.82);
+}
+
+.nox-die-selected,
+.nox-die-scoring:hover {
+  background:
+    url("../assets/ui/generated/button-primary.png") center / 100% 100% no-repeat;
+}
+
+.nox-die-inert {
+  background:
+    url("../assets/ui/generated/button-disabled.png") center / 100% 100% no-repeat;
 }
 
 .nox-event-badge {

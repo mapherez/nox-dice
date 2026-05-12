@@ -193,7 +193,7 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
             label="Player"
             score={state.players.human.totalScore}
           />
-          <div className="nox-panel px-3 py-2 text-center shadow-lg shadow-black/30 sm:px-5 sm:py-3">
+          <div className="nox-panel nox-score-frame px-3 py-2 text-center shadow-lg shadow-black/30 sm:px-5 sm:py-3">
             <p className="nox-kicker">Target</p>
             <p className="text-xl font-bold text-[#fff0c4] sm:text-2xl">{state.targetScore}</p>
             <div className="mt-2 flex justify-center gap-2">
@@ -213,7 +213,7 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
           />
         </header>
 
-        <section className="nox-panel pointer-events-auto mx-auto mb-2 w-full max-w-5xl p-2 text-center shadow-2xl shadow-black/50 sm:p-4">
+        <section className="nox-panel nox-hud-pass-through pointer-events-none mx-auto mb-2 w-full max-w-5xl p-2 text-center shadow-2xl shadow-black/50 sm:p-4">
           <div className="grid grid-cols-3 gap-2 text-left sm:gap-3">
             <div>
               <p className="text-[0.65rem] uppercase text-[#b99a65] sm:text-xs">
@@ -238,6 +238,16 @@ export function GameScreen({ config, onReturnToMenu }: GameScreenProps) {
               <p className="mt-1 text-lg font-semibold text-stone-50 sm:text-xl" data-testid="active-dice-count">
                 {state.turn.activeDiceCount}
               </p>
+              <div className="nox-indicators" aria-hidden="true">
+                {Array.from({ length: 6 }, (_, index) => (
+                  <span
+                    key={index}
+                    className={`nox-indicator ${
+                      index < state.turn.activeDiceCount ? 'nox-indicator-filled' : ''
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
