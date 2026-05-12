@@ -22,7 +22,7 @@ export function TargetScoreSelector({ presets, value, onChange }: TargetScoreSel
         <label className="flex items-center gap-2 text-sm text-[#d9c6a1]">
           Custom
           <input
-            className="w-28 rounded-sm border-2 border-[#6f4a2a] bg-black/60 px-3 py-2 text-[#fff0c4] outline-none transition focus:border-[#d88a3d] focus:ring-1 focus:ring-[#d88a3d]"
+            className="nox-number-input w-[7.5rem] px-3 py-2 text-[#fff0c4] outline-none transition focus:ring-1 focus:ring-[#d88a3d]"
             min={1}
             type="number"
             value={value}

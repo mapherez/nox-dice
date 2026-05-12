@@ -17,19 +17,23 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
   } = useSettingsStore();
 
   return (
-    <div className="fixed inset-0 z-30 grid place-items-center bg-black/78 px-4 backdrop-blur-sm">
-      <section className="nox-panel nox-ornate-panel w-full max-w-3xl p-6 shadow-2xl shadow-black/70">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="nox-kicker">Table Settings</p>
-            <h2 className="nox-title mt-2 text-4xl font-black text-[#d9c6a1]">Controls</h2>
-          </div>
-          <button className="nox-icon-button" type="button" onClick={onClose} aria-label="Close settings">
-            X
-          </button>
+    <div className="nox-modal-backdrop fixed inset-0 z-30 grid place-items-center bg-black/78 px-4 backdrop-blur-sm">
+      <section className="nox-panel nox-ornate-panel nox-modal-panel nox-settings-panel shadow-2xl shadow-black/70">
+        <button
+          className="nox-icon-button nox-modal-close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close settings"
+        >
+          X
+        </button>
+
+        <div className="nox-panel-heading">
+          <p className="nox-kicker">Table Settings</p>
+          <h2 className="nox-title mt-2 text-6xl font-black text-[#d9c6a1]">Controls</h2>
         </div>
 
-        <div className="mt-6 grid gap-5 text-left">
+        <div className="nox-settings-body grid gap-5 text-left">
           <RangeSetting
             label="Music Volume"
             tone="music"
