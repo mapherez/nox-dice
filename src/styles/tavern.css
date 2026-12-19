@@ -939,6 +939,8 @@ html[data-nox-reduced-motion='true'] .inn .meter i {
   }
 }
 .match {
+  /* The oversized backdrop must not let focus scrolling move the HUD. */
+  overflow: clip;
   --span: min(86vw, 90dvh);
   --row: calc(var(--span) * 0.953);
 }

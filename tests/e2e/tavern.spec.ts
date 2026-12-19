@@ -20,6 +20,10 @@ for (const [width, height] of [
     await page.getByLabel('Bank', { exact: true }).click();
     await page.getByRole('button', { name: 'Pause', exact: true }).click();
     await expect(page.locator('.match')).toHaveAttribute('data-level', '3');
+    const table = page.locator('.match');
+    // Simulate the browser scrolling toward controls on the right of the table.
+    await table.evaluate((el) => el.scrollTo(el.scrollWidth, 0));
+    await expect(table).toHaveJSProperty('scrollLeft', 0);
     const bar = page.getByRole('progressbar', { name: 'Player score' });
     await expect(bar).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('progressbar', { name: 'CPU score' })).toBeInViewport({ ratio: 1 });
