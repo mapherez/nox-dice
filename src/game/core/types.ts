@@ -22,6 +22,7 @@ export type GamePhase =
   | 'game-over';
 
 export type GameConfig = {
+  endless?: boolean;
   targetScore: number;
   difficulty: Difficulty;
 };

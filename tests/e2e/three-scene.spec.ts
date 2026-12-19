@@ -88,7 +88,10 @@ test('3D scene renders nonblank canvas on desktop and mobile viewports', async (
 test('dice roll animation changes canvas pixels before settling', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('/?testRolls=1%2C5%2C2%2C3%2C4%2C6');
+  await page.getByRole('button', { name: 'Classic' }).click();
   await page.getByRole('button', { name: 'Start Game' }).click();
+  // Begin sampling only once the initial Three.js scene has actually rendered.
+  await expect.poll(() => canvasSignature(page)).toBeGreaterThan(80);
 
   await page.getByRole('button', { name: 'Roll Dice' }).click();
   await page.waitForTimeout(60);
@@ -105,6 +108,7 @@ async function startRolledGame(
 ) {
   await page.setViewportSize(viewport);
   await page.goto('/?testRolls=1%2C5%2C2%2C3%2C4%2C6');
+  await page.getByRole('button', { name: 'Classic' }).click();
   await page.getByRole('button', { name: 'Start Game' }).click();
   await page.getByRole('button', { name: 'Roll Dice' }).click();
   await expect(page.getByTestId('die-0')).toContainText('1');

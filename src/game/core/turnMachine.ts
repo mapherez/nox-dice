@@ -31,7 +31,8 @@ export function startGame(config: GameConfig): GameState {
 
   return {
     phase: 'awaiting-player-action',
-    targetScore: config.targetScore,
+    // No finite score can trigger a win or CPU endgame in Endless.
+    targetScore: config.endless ? Infinity : config.targetScore,
     difficulty: config.difficulty,
     players: createPlayers(),
     turn: createTurn('human'),

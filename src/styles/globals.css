@@ -3,14 +3,8 @@
 :root {
   color-scheme: dark;
   --nox-bg: #050405;
-  --nox-panel: rgba(8, 7, 7, 0.86);
-  --nox-panel-strong: rgba(12, 9, 8, 0.94);
-  --nox-border: rgba(111, 74, 42, 0.72);
-  --nox-cyan: #39b6c6;
   --nox-gold: #d9c6a1;
   --nox-amber: #d88a3d;
-  --nox-crimson: #6a1f1b;
-  --nox-bone: #d9c6a1;
   font-family:
     "Palatino Linotype", "Book Antiqua", Georgia, serif;
   background: var(--nox-bg);
@@ -36,177 +30,9 @@ button {
   letter-spacing: 0;
 }
 
-.nox-menu-bg {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 214, 150, 0.035) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(0deg, rgba(106, 31, 27, 0.08) 0 1px, transparent 1px 9px),
-    linear-gradient(135deg, #120d0a 0%, #050405 52%, #0b0706 100%);
-}
-
-.nox-menu-shade {
-  background:
-    radial-gradient(circle at 28% 40%, rgba(216, 138, 61, 0.18), transparent 30%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.48)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.18) 48%, rgba(0, 0, 0, 0.72));
-}
-
-.nox-backdrop-shade {
-  background:
-    radial-gradient(circle at 50% 50%, transparent 18%, rgba(0, 0, 0, 0.18) 56%, rgba(0, 0, 0, 0.72)),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.58));
-}
-
-.nox-game-screen {
-  image-rendering: pixelated;
-}
-
-.nox-hud-pass-through,
-.nox-hud-pass-through * {
-  pointer-events: none;
-}
-
 .nox-hud-interactive,
 .nox-hud-interactive * {
   pointer-events: auto;
-}
-
-.nox-panel {
-  position: relative;
-  border: 2px solid var(--nox-border);
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(90deg, rgba(217, 198, 161, 0.025) 0 1px, transparent 1px 6px),
-    linear-gradient(180deg, rgba(216, 138, 61, 0.065), transparent 34%),
-    var(--nox-panel);
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.88),
-    0 0 0 4px rgba(28, 19, 14, 0.78),
-    0 14px 34px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 226, 175, 0.1),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.58),
-    inset 1px 0 0 rgba(217, 198, 161, 0.06),
-    inset -1px 0 0 rgba(216, 138, 61, 0.08);
-  backdrop-filter: blur(5px);
-}
-
-.nox-panel::before {
-  position: absolute;
-  inset: 5px;
-  border-radius: inherit;
-  background:
-    linear-gradient(135deg, rgba(217, 198, 161, 0.12), transparent 18%, transparent 82%, rgba(216, 138, 61, 0.1)),
-    repeating-linear-gradient(45deg, transparent 0 7px, rgba(255, 226, 175, 0.018) 7px 8px);
-  content: "";
-  pointer-events: none;
-}
-
-.nox-ornate-panel {
-  --nox-frame-corner-w: clamp(5.5rem, 9vw, 9.2rem);
-  --nox-frame-side-w: clamp(1.6rem, 2.8vw, 2.5rem);
-  --nox-frame-crest-w: min(40%, 21rem);
-  --nox-frame-bottom-w: min(26%, 13rem);
-  --nox-frame-rail-h: clamp(2.4rem, 4.5vw, 3.7rem);
-  --nox-frame-bottom-h: clamp(1.6rem, 3.4vw, 2.6rem);
-  border: 0;
-  border-radius: 4px;
-  background:
-    url("../assets/ui/generated/frame/panel-crest-top.png") center -0.55rem / var(--nox-frame-crest-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-crest-bottom.png") center bottom / var(--nox-frame-bottom-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-corner-tl.png") left top / var(--nox-frame-corner-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-corner-tr.png") right top / var(--nox-frame-corner-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-corner-bl.png") left bottom / var(--nox-frame-corner-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-corner-br.png") right bottom / var(--nox-frame-corner-w) auto no-repeat,
-    url("../assets/ui/generated/frame/panel-rail-top.png") center 0.7rem / calc(100% - 8.5rem) var(--nox-frame-rail-h) no-repeat,
-    url("../assets/ui/generated/frame/panel-rail-bottom.png") center calc(100% - 0.65rem) / calc(100% - 8.5rem) var(--nox-frame-bottom-h) no-repeat,
-    url("../assets/ui/generated/frame/panel-rail-left.png") left center / var(--nox-frame-side-w) calc(100% - 8.8rem) no-repeat,
-    url("../assets/ui/generated/frame/panel-rail-right.png") right center / var(--nox-frame-side-w) calc(100% - 8.8rem) no-repeat,
-    linear-gradient(180deg, rgba(14, 10, 9, 0.92), rgba(6, 5, 5, 0.94)),
-    url("../assets/ui/generated/frame/panel-fill-tile.png") center / 26rem auto repeat,
-    #090706;
-  box-shadow:
-    0 0 0 1px rgba(216, 138, 61, 0.16),
-    0 20px 60px rgba(0, 0, 0, 0.74),
-    inset 0 0 42px rgba(0, 0, 0, 0.52);
-  image-rendering: pixelated;
-  overflow: visible;
-  backdrop-filter: none;
-}
-
-.nox-ornate-panel::before {
-  content: none;
-}
-
-.nox-ornate-panel::after {
-  position: absolute;
-  inset: clamp(2rem, 4vw, 3.2rem);
-  border: 1px solid rgba(111, 74, 42, 0.38);
-  content: "";
-  pointer-events: none;
-}
-
-.nox-setup-panel {
-  --nox-frame-corner-w: clamp(5.2rem, 8vw, 7rem);
-  --nox-frame-crest-w: min(42%, 14rem);
-  --nox-frame-bottom-w: min(34%, 10rem);
-  min-height: 23rem;
-  padding: 4.6rem 3rem 3rem;
-}
-
-.nox-modal-panel {
-  width: min(88vw, 76rem);
-  min-height: min(76vh, 44rem);
-  padding: clamp(4.7rem, 7vw, 6.4rem) clamp(3rem, 6vw, 5rem)
-    clamp(3rem, 5vw, 4.5rem);
-}
-
-.nox-settings-panel {
-  width: min(84vw, 66rem);
-  min-height: min(74vh, 41rem);
-}
-
-.nox-panel-heading {
-  margin-right: auto;
-  margin-left: auto;
-  max-width: 36rem;
-  text-align: center;
-}
-
-.nox-modal-close {
-  position: absolute;
-  top: clamp(3.1rem, 5vw, 4.5rem);
-  right: clamp(3rem, 5.5vw, 4.8rem);
-  z-index: 2;
-}
-
-.nox-rules-grid {
-  position: relative;
-  display: grid;
-  flex: 1;
-  gap: clamp(2rem, 4vw, 3.6rem) clamp(2.2rem, 5vw, 5rem);
-  margin-top: clamp(2.2rem, 5vw, 4rem);
-}
-
-.nox-rule-card {
-  position: relative;
-  min-height: 8.5rem;
-  padding-left: 3.6rem;
-}
-
-.nox-rule-card::before {
-  position: absolute;
-  top: 0.08rem;
-  left: 0;
-  width: 2.45rem;
-  height: 2.45rem;
-  background:
-    url("../assets/ui/generated/rune-bullet.png") center / contain no-repeat;
-  content: "";
-}
-
-.nox-rule-title {
-  font-size: clamp(1.35rem, 2.2vw, 1.95rem);
-  font-weight: 800;
-  color: #ffe4a8;
 }
 
 .nox-settings-body {
@@ -220,94 +46,6 @@ button {
     overflow-y: auto;
     padding: 0.75rem;
   }
-
-  .nox-ornate-panel {
-    --nox-frame-corner-w: 4rem;
-    --nox-frame-side-w: 1.15rem;
-    --nox-frame-crest-w: min(52%, 12rem);
-    --nox-frame-bottom-w: min(40%, 9rem);
-    --nox-frame-rail-h: 2.1rem;
-    --nox-frame-bottom-h: 1.45rem;
-    background:
-      url("../assets/ui/generated/frame/panel-crest-top.png") center -0.35rem / var(--nox-frame-crest-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-crest-bottom.png") center bottom / var(--nox-frame-bottom-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-corner-tl.png") left top / var(--nox-frame-corner-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-corner-tr.png") right top / var(--nox-frame-corner-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-corner-bl.png") left bottom / var(--nox-frame-corner-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-corner-br.png") right bottom / var(--nox-frame-corner-w) auto no-repeat,
-      url("../assets/ui/generated/frame/panel-rail-top.png") center 0.48rem / calc(100% - 5.4rem) var(--nox-frame-rail-h) no-repeat,
-      url("../assets/ui/generated/frame/panel-rail-bottom.png") center calc(100% - 0.45rem) / calc(100% - 5.4rem) var(--nox-frame-bottom-h) no-repeat,
-      url("../assets/ui/generated/frame/panel-rail-left.png") left center / var(--nox-frame-side-w) calc(100% - 5.8rem) no-repeat,
-      url("../assets/ui/generated/frame/panel-rail-right.png") right center / var(--nox-frame-side-w) calc(100% - 5.8rem) no-repeat,
-      linear-gradient(180deg, rgba(14, 10, 9, 0.92), rgba(6, 5, 5, 0.94)),
-      url("../assets/ui/generated/frame/panel-fill-tile.png") center / 18rem auto repeat,
-      #090706;
-  }
-
-  .nox-ornate-panel::after {
-    inset: 1.5rem;
-  }
-
-  .nox-setup-panel {
-    min-height: auto;
-    padding: 4.3rem 1.8rem 4.8rem;
-  }
-
-  .nox-modal-panel,
-  .nox-settings-panel {
-    width: 100%;
-    min-height: auto;
-    padding: 4.6rem 2rem 6.2rem;
-  }
-
-  .nox-modal-close {
-    top: 1.75rem;
-    right: 1.6rem;
-  }
-
-  .nox-modal-panel .nox-title {
-    font-size: clamp(2.7rem, 13vw, 3.5rem);
-  }
-
-  .nox-rules-grid {
-    display: grid;
-    gap: 2rem;
-    margin-top: 2.2rem;
-  }
-
-  .nox-rule-card {
-    min-height: auto;
-    padding-left: 3rem;
-  }
-
-  .nox-rule-card::before {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  .nox-rule-title {
-    font-size: 1.65rem;
-  }
-
-  .nox-settings-body {
-    margin-top: 2.2rem;
-  }
-}
-
-.nox-score-frame {
-  border: 10px solid transparent;
-  border-image-source: url("../assets/ui/generated/button-default.png");
-  border-image-slice: 78 134 78 134 fill;
-  border-image-width: 10px 18px;
-  border-image-repeat: stretch;
-  background: none;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
-}
-
-.nox-title {
-  font-family:
-    "Old English Text MT", "Cinzel Decorative", "Palatino Linotype", "Book Antiqua",
-    Georgia, serif;
 }
 
 .nox-kicker {
@@ -318,116 +56,6 @@ button {
   color: var(--nox-gold);
 }
 
-.nox-button {
-  min-height: 3.1rem;
-  box-sizing: border-box;
-  border: 10px solid transparent;
-  border-radius: 0;
-  border-image-source: url("../assets/ui/generated/button-default.png");
-  border-image-slice: 78 134 78 134 fill;
-  border-image-width: 10px 18px;
-  border-image-repeat: stretch;
-  padding: 0.42rem 1.05rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  background: none;
-  color: var(--nox-gold);
-  image-rendering: pixelated;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
-  box-shadow:
-    0 9px 18px rgba(0, 0, 0, 0.34);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.82);
-}
-
-.nox-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.nox-button-primary {
-  border-image-source: url("../assets/ui/generated/button-primary.png");
-  color: #fff0c4;
-  box-shadow:
-    0 0 20px rgba(216, 138, 61, 0.28),
-    0 9px 18px rgba(0, 0, 0, 0.34);
-}
-
-.nox-button-secondary {
-  border-image-source: url("../assets/ui/generated/button-default.png");
-  color: var(--nox-gold);
-}
-
-.nox-button-secondary:hover:not(:disabled) {
-  border-color: var(--nox-amber);
-  color: #fff0c4;
-}
-
-.nox-button:disabled {
-  border-image-source: url("../assets/ui/generated/button-disabled.png") !important;
-  color: #78716c !important;
-  transform: none !important;
-}
-
-.nox-button-confirm {
-  border-image-source: url("../assets/ui/generated/button-confirm.png");
-  color: #2a1608;
-  text-shadow: 0 1px 0 rgba(255, 232, 174, 0.42);
-}
-
-.nox-button-danger {
-  border-image-source: url("../assets/ui/generated/button-primary.png");
-  color: #fff0c4;
-}
-
-.nox-mini-button {
-  min-height: 1.9rem;
-  box-sizing: border-box;
-  border: 8px solid transparent;
-  border-radius: 0;
-  border-image-source: url("../assets/ui/generated/button-default.png");
-  border-image-slice: 78 134 78 134 fill;
-  border-image-width: 8px 14px;
-  border-image-repeat: stretch;
-  background: none;
-  padding: 0.25rem 0.7rem;
-  color: var(--nox-gold);
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  transition:
-    border-color 160ms ease,
-    color 160ms ease;
-}
-
-.nox-mini-button:hover {
-  border-color: var(--nox-amber);
-  color: #fff0c4;
-}
-
-.nox-icon-button {
-  display: grid;
-  box-sizing: border-box;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border: 9px solid transparent;
-  border-radius: 0;
-  border-image-source: url("../assets/ui/generated/button-primary.png");
-  border-image-slice: 78 134 78 134 fill;
-  border-image-width: 9px;
-  border-image-repeat: stretch;
-  background: none;
-  color: #f7d7a1;
-  font-weight: 900;
-}
-
 .nox-chip {
   display: inline-grid;
   box-sizing: border-box;
@@ -436,7 +64,7 @@ button {
   place-items: center;
   border: 9px solid transparent;
   border-radius: 0;
-  border-image-source: url("../assets/ui/generated/button-default.png");
+  border-image-source: url("/tavern/button-default.webp");
   border-image-slice: 78 134 78 134 fill;
   border-image-width: 9px 16px;
   border-image-repeat: stretch;
@@ -458,7 +86,7 @@ button {
 }
 
 .nox-chip-active {
-  border-image-source: url("../assets/ui/generated/button-primary.png");
+  border-image-source: url("/tavern/button-primary.webp");
   color: #fff0c4;
   box-shadow:
     0 0 16px rgba(216, 138, 61, 0.32);
@@ -467,7 +95,7 @@ button {
 .nox-number-input {
   box-sizing: border-box;
   border: 9px solid transparent;
-  border-image-source: url("../assets/ui/generated/button-default.png");
+  border-image-source: url("/tavern/button-default.webp");
   border-image-slice: 78 134 78 134 fill;
   border-image-width: 9px 16px;
   border-image-repeat: stretch;
@@ -483,28 +111,9 @@ button {
   cursor: pointer;
 }
 
-.nox-range::-webkit-slider-runnable-track {
-  height: 2.35rem;
-  border: 0;
-  background:
-    url("../assets/ui/generated/slider-music-track.png") center / 100% 100% no-repeat;
-}
-
-.nox-range-sfx::-webkit-slider-runnable-track {
-  background:
-    url("../assets/ui/generated/slider-sfx-track.png") center / 100% 100% no-repeat;
-}
-
 .nox-range::-moz-range-track {
   height: 2.35rem;
   border: 0;
-  background:
-    url("../assets/ui/generated/slider-music-track.png") center / 100% 100% no-repeat;
-}
-
-.nox-range-sfx::-moz-range-track {
-  background:
-    url("../assets/ui/generated/slider-sfx-track.png") center / 100% 100% no-repeat;
 }
 
 .nox-range::-webkit-slider-thumb {
@@ -514,12 +123,12 @@ button {
   appearance: none;
   border: 0;
   background:
-    url("../assets/ui/generated/slider-thumb-skull.png") center / contain no-repeat;
+    url("/tavern/slider-thumb-skull.webp") center / contain no-repeat;
 }
 
 .nox-range-sfx::-webkit-slider-thumb {
   background:
-    url("../assets/ui/generated/slider-thumb-rune.png") center / contain no-repeat;
+    url("/tavern/slider-thumb-rune.webp") center / contain no-repeat;
 }
 
 .nox-range::-moz-range-thumb {
@@ -527,12 +136,12 @@ button {
   height: 3.2rem;
   border: 0;
   background:
-    url("../assets/ui/generated/slider-thumb-skull.png") center / contain no-repeat;
+    url("/tavern/slider-thumb-skull.webp") center / contain no-repeat;
 }
 
 .nox-range-sfx::-moz-range-thumb {
   background:
-    url("../assets/ui/generated/slider-thumb-rune.png") center / contain no-repeat;
+    url("/tavern/slider-thumb-rune.webp") center / contain no-repeat;
 }
 
 .nox-checkbox {
@@ -541,36 +150,17 @@ button {
   flex: 0 0 auto;
   appearance: none;
   background:
-    url("../assets/ui/generated/checkbox-empty.png") center / contain no-repeat;
+    url("/tavern/checkbox-empty.webp") center / contain no-repeat;
 }
 
 .nox-checkbox:checked {
   background:
-    url("../assets/ui/generated/checkbox-checked.png") center / contain no-repeat;
-}
-
-.nox-indicators {
-  display: flex;
-  gap: 0.18rem;
-  align-items: center;
-  margin-top: 0.35rem;
-}
-
-.nox-indicator {
-  width: 1.05rem;
-  height: 1.05rem;
-  background:
-    url("../assets/ui/generated/indicator-empty.png") center / contain no-repeat;
-}
-
-.nox-indicator-filled {
-  background:
-    url("../assets/ui/generated/indicator-filled.png") center / contain no-repeat;
+    url("/tavern/checkbox-checked.webp") center / contain no-repeat;
 }
 
 .nox-die-button {
   border: 9px solid transparent;
-  border-image-source: url("../assets/ui/generated/button-default.png");
+  border-image-source: url("/tavern/button-default.webp");
   border-image-slice: 78 134 78 134 fill;
   border-image-width: 9px 16px;
   border-image-repeat: stretch;
@@ -580,87 +170,11 @@ button {
 
 .nox-die-selected,
 .nox-die-scoring:hover {
-  border-image-source: url("../assets/ui/generated/button-primary.png");
+  border-image-source: url("/tavern/button-primary.webp");
 }
 
 .nox-die-inert {
-  border-image-source: url("../assets/ui/generated/button-disabled.png");
-}
-
-.nox-event-badge {
-  border: 2px solid rgba(111, 74, 42, 0.82);
-  border-radius: 3px;
-  padding: 0.75rem 1.15rem;
-  background:
-    linear-gradient(180deg, rgba(216, 138, 61, 0.1), rgba(0, 0, 0, 0)),
-    rgba(8, 7, 7, 0.84);
-  color: #fff0c4;
-  font-size: 1.45rem;
-  font-weight: 950;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  box-shadow: 0 0 36px rgba(0, 0, 0, 0.4);
-}
-
-.nox-event-bank {
-  color: #ffe4a8;
-  box-shadow: 0 0 34px rgba(216, 138, 61, 0.34);
-}
-
-.nox-event-bust {
-  color: #fecdd3;
-  box-shadow: 0 0 34px rgba(127, 29, 45, 0.38);
-}
-
-.nox-event-hot-dice {
-  color: #ffc16f;
-  box-shadow: 0 0 34px rgba(239, 107, 46, 0.36);
-}
-
-.nox-event-win {
-  color: #fff0c4;
-  box-shadow: 0 0 42px rgba(216, 138, 61, 0.38);
-}
-
-@keyframes message-rise {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes event-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  18% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  80% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  border-image-source: url("/tavern/button-disabled.webp");
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,158 +1,17 @@
 # 04 — Visual and Asset Direction
 
-## Visual target
+## Current Web edition
 
-**3D modern dark fantasy pixel art**
+The Web edition now follows the Unreal desktop art direction. This supersedes the earlier pixel-art treatment. The menu and table use tone-mapped WebP captures. Anchored layers animate candles and skull eyes. A single shared 156-triangle die from SourceArt/Web uses the Ivory, Relief_N and Enamel atlases. Only the green channel of Enamel drives pip emission. React Three Fiber renders on demand. Low, High and Max control the canvas pixel ratio independently of the HUD.
 
-This means:
+Menu music is Ash and Oak. Classic progresses through Candlewick, Wager, Black Rook and Last Call at 0%, 30%, 55% and 80% of the leading banked score. Endless stays on Candlewick. Music starts on interaction. Samples include Kenney Casino Audio and Impact Sounds and VSCO Community Edition (CC0). Font licences accompany the fonts in public/tavern.
 
-- 3D dice and table scene.
-- Dark fantasy materials and lighting.
-- Pixel-art inspired textures and post-processing.
-- Modern readable UI.
-- Not retro-flat 2D pixel art.
-- Not realistic casino visuals.
+### Landscape phones
 
-## Scene concept
+TableLandscape.webp is a separate 2048 × 1024 render from Lvl_NoxDice. The mobile camera at (-86.4, 0, 69.6) uses a 68° horizontal field of view and −34.6° pitch. Books and candles moved out of the roll area for this capture only. Candle anchors use a 956 × 478 reference and the eye offsets use percentages of that same plate. Verify both at 956 × 440 with the score above 80% after changing the framing.
 
-The core game takes place on a cursed tavern table.
+On small touch screens the in-match pause button groups Rules, Settings, History and Leave Match. The accessible die buttons cover the meshes and the Keep action includes the selected score. The lower row clears the home indicator. Tap Table to Roll is off by default and can be enabled in Settings for either phone orientation. This shortcut accepts short taps on empty table space during a legal roll.
 
-Elements:
+### Portrait phone matches
 
-- Dark wooden table with scratches, ash, blood-red wax stains, and engraved runes.
-- Obsidian or bone dice with glowing engraved pips/runes.
-- Candlelight and dim ambient fog.
-- Slight magical glow around scoring/selected dice.
-- Background silhouettes: tavern walls, bottles, skulls, hanging charms, chains, blurred fantasy props.
-
-## Camera
-
-Use a fixed cinematic camera.
-
-Recommended approach:
-
-- 3D perspective camera, slightly top-down.
-- Dice table centered.
-- UI overlay around the table.
-- Camera should not require user control.
-- Optional idle camera drift only if it does not harm clarity.
-
-Alternative fallback:
-
-- Orthographic/isometric camera if readability is better.
-
-## Pixel-art treatment
-
-The style should read as premium dark fantasy pixel art while still being 3D.
-
-Possible implementation techniques:
-
-- Low-poly geometry.
-- Pixelated textures with nearest-neighbor filtering.
-- Limited color ramps.
-- Pixelation post-process pass.
-- Hard-edged shadows.
-- Slight bloom on rune glows.
-- Subtle dithering overlay.
-
-Do not overdo post-processing if it harms dice readability.
-
-## Color direction
-
-Core palette:
-
-- near-black charcoal
-- deep brown wood
-- desaturated purple shadows
-- dark crimson accents
-- muted gold highlights
-- pale bone dice option
-- cyan/blue cursed rune glow option
-
-Avoid bright casino colors.
-
-## UI direction
-
-UI should be readable before decorative.
-
-Style:
-
-- dark glass panels
-- carved metal/stone borders
-- subtle pixel bevels
-- glowing active states
-- crisp typography
-- clear score hierarchy
-
-Recommended UI areas:
-
-- Top left: player score.
-- Top right: CPU score.
-- Center/top or side: target score.
-- Bottom center: action buttons.
-- Bottom/side: current turn score and message.
-- Modal overlays for rules/settings.
-
-## Animations
-
-Required animations:
-
-- Dice roll/tumble animation.
-- Dice landing impact.
-- Scoring dice glow pulse.
-- Selected dice lift/slide/set-aside.
-- Bust effect: dark smoke, red flash, or shatter-like pulse.
-- Bank effect: points fly from turn score to player total.
-- Hot dice effect: all dice ignite/glow and reset to six dice.
-- CPU thinking delay with subtle indicator.
-- Win/loss overlay animation.
-
-Animation should feel polished but not slow.
-
-## Audio direction
-
-Initial implementation can use placeholder sounds, but architecture must support:
-
-- dice roll sound
-- dice impact sound
-- scoring chime
-- selection click
-- bank sound
-- bust sound
-- hot dice sound
-- dark ambient music loop
-
-Volume controls must exist in settings.
-
-## Dice readability
-
-This is critical.
-
-Every die face must be readable at a glance.
-
-Rules:
-
-- Pips/runes must have high contrast.
-- Selected state must not obscure face value.
-- Dice cannot roll off-screen.
-- Dice cannot overlap so heavily that outcomes are unreadable.
-- UI should also display current roll values if visual readability fails.
-
-## Asset strategy
-
-Milestone 1 may use generated/procedural placeholder assets, but they must still follow the final visual direction.
-
-Asset generation prompts must be saved under `.prompts/` so future assets remain consistent.
-
-## Minimum visual bar for first playable
-
-The game should not look like a blank Three.js demo.
-
-Minimum acceptable first playable:
-
-- Thematic table.
-- Styled dice.
-- Dark fantasy lighting.
-- Pixelation or pixel-texture treatment.
-- Polished UI overlay.
-- Core animations.
+Touch phones up to 540 × 1000 CSS pixels in portrait use TablePortrait.webp, a dedicated 1024 × 2048 Unreal capture. The camera sits at (-71, 0, 66) with pitch −47° and FOV 39°. Keep the image at 1:2. Flames and eye highlights follow the plate. The dice and their touch targets share the perspective projection in portraitLayout.ts. Keep the 4.55 × 3.92 field aligned with the canvas and leave the bottom gesture area clear. Rotation changes the presentation while the match continues.

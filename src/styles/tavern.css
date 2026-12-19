@@ -1,0 +1,1556 @@
+@font-face {
+  font-family: Almendra;
+  src: url('/tavern/AlmendraBold.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Crimson;
+  src: url('/tavern/CrimsonProMedium.ttf');
+  font-display: swap;
+}
+body {
+  min-height: 100dvh;
+  background: #090507;
+}
+.inn {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffe5ba;
+  font:
+    clamp(16px, 2.4dvh, 26px) / 1.12 Crimson,
+    serif;
+  text-shadow: 0 2px 3px #000;
+  background: #080507;
+  --edge: max(3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --usable: min(86vw, 180dvh, 100vw - 2 * var(--edge));
+}
+.inn :is(h1, h2, .nox-title, button, strong) {
+  font-family: Almendra, serif;
+  font-weight: 400;
+}
+.inn button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.inn button:disabled {
+  cursor: default;
+}
+.inn button:focus-visible {
+  outline: 2px solid #ffc669;
+  outline-offset: 1px;
+}
+.plate {
+  container-type: inline-size;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  z-index: -2;
+  background-size: 100% 100%;
+}
+.lobby {
+  width: max(100vw, 200dvh);
+  aspect-ratio: 2;
+  background-image: url('/tavern/MenuPlate.webp');
+}
+.table-art {
+  width: clamp(100vw, 233dvh, 131vw);
+  aspect-ratio: 16/9;
+  background-image: url('/tavern/TablePlate.webp');
+  top: 42%;
+}
+.inn:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 53% 45%, transparent 42%, #0602057a 100%);
+  z-index: -1;
+}
+.showcase {
+  position: absolute;
+  width: 34%;
+  height: 48%;
+  top: 43%;
+  left: 47%;
+}
+.fire {
+  position: absolute;
+  translate: -50% 5%;
+  aspect-ratio: 0.34;
+  border-radius: 90% 15% 70% 50%;
+  background: linear-gradient(#ff782533, #ffcd41 40%, #fffdd1 80%);
+  box-shadow:
+    0 0 0.45cqw #ffa521,
+    0 0 1.4cqw 0.38cqw #ff680469;
+  transform-origin: 50% 100%;
+  animation: flicker 0.73s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  0% {
+    transform: skew(-6deg) scaleY(0.86);
+  }
+  35% {
+    transform: skew(8deg) scaleY(1.05);
+  }
+  77% {
+    transform: skew(-3deg) scaleY(0.92);
+  }
+  100% {
+    transform: skew(-10deg) scaleY(1.13);
+  }
+}
+.haunt {
+  transition: opacity 1s;
+}
+.haunt i,
+.haunt b {
+  position: absolute;
+  left: 23.65%;
+  top: 36.55%;
+  width: 0.86cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: #ffe5ff;
+  box-shadow:
+    0 0 0.4cqw 0.2cqw #cf82ff,
+    0 0 1.35cqw 0.4cqw #8628ff;
+  animation: throb 2s infinite alternate;
+}
+.haunt i + i {
+  left: 26.05%;
+  top: 35.1%;
+}
+.haunt b {
+  left: 24%;
+  background: #9847fd55;
+  animation: mist 2.8s linear infinite;
+}
+.haunt b + b {
+  left: 26%;
+  animation-delay: -1s;
+}
+.haunt b:last-child {
+  left: 25%;
+  animation-delay: -2s;
+}
+@keyframes mist {
+  from {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-1cqw, -9cqw) scale(2, 5);
+  }
+}
+@keyframes throb {
+  to {
+    filter: brightness(1.5);
+  }
+}
+.welcome,
+.folio,
+.throw,
+.values {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.target:before {
+  padding-top: 12dvh;
+  background: url('/tavern/panel-crest-top.webp') center top/auto 12dvh no-repeat;
+}
+.rule {
+  color: #c28d45;
+  font-size: 3dvh;
+  display: flex;
+  width: 88%;
+  align-items: center;
+  gap: 0.45em;
+}
+.rule:before,
+.rule:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #a7753b;
+}
+.seal,
+.crest > div:first-child,
+.inn .nox-chip {
+  background: transparent url('/tavern/Iron.webp') center/100% 100% no-repeat;
+  border: none;
+  text-shadow: 0 2px 3px black;
+  color: #ffebc5;
+  padding: 0.48em 0.9em;
+  white-space: nowrap;
+  line-height: 1.15;
+  transition: filter 0.15s;
+}
+.seal.red,
+.crest.active > div:first-child {
+  background-image: url('/tavern/Blood.webp');
+}
+.seal:disabled {
+  background-image: url('/tavern/Dormant.webp');
+  color: #bdab95;
+}
+.seal:not(:disabled):hover,
+.inn .nox-chip:hover {
+  filter: brightness(1.32);
+}
+.seal:not(:disabled):active {
+  filter: brightness(1.55);
+}
+.folio ol {
+  max-height: 46dvh;
+  overflow: auto;
+  line-height: 1.55;
+}
+.options {
+  display: grid;
+  gap: 2dvh;
+  text-align: left;
+}
+.inn nav,
+.actions,
+.match header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.folio nav {
+  margin-top: 3dvh;
+  justify-content: center;
+}
+.folio nav button {
+  flex: 1;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: #090307bc;
+  z-index: 15;
+}
+.match header,
+.match footer {
+  position: absolute;
+  width: var(--usable);
+  left: 50%;
+  translate: -50% 0;
+}
+.match header {
+  top: max(env(safe-area-inset-top), 2dvh);
+  align-items: flex-start;
+}
+.crest {
+  width: 28%;
+  position: relative;
+  font-size: clamp(16px, min(3.9dvh, 2.6vw), 42px);
+  text-align: center;
+}
+.crest > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-family: Almendra;
+  min-height: 11dvh;
+}
+.crest small,
+.target small {
+  display: block;
+  color: #ffcf80;
+  font: 0.65em Crimson;
+  text-transform: capitalize;
+}
+.crest strong {
+  font-size: 1.2em;
+}
+.meter {
+  height: clamp(9px, 2.2dvh, 22px);
+  background: #20142e;
+  border: 2px ridge #cc9a5e;
+  margin: 0.7dvh 4%;
+  position: relative;
+  box-shadow: 0 1px 5px #000;
+}
+.meter:before,
+.meter:after {
+  content: '';
+  position: absolute;
+  height: 135%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  rotate: 45deg;
+
+  z-index: 1;
+}
+.meter:after {
+  left: 100%;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#a65ce6, #e0bdff 33%, #9043fc 67%, #491085);
+  box-shadow: 0 0 9px #b054ff;
+  transition: width 0.68s 0.38s ease-out;
+}
+.cpu .meter i {
+  margin-left: auto;
+}
+.spark {
+  position: absolute;
+  left: 48%;
+  bottom: 1dvh;
+  width: 1em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: #ebd4ff;
+  box-shadow: 0 0 0.6em 0.2em #953fff;
+  animation: fly 0.58s both;
+  --from: calc(var(--usable) * 0.36);
+}
+.cpu .spark {
+  --from: calc(var(--usable) * -0.36);
+}
+@keyframes fly {
+  from {
+    transform: translate(var(--from), 28dvh) scale(0);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+.target {
+  text-align: center;
+  font-family: Almendra;
+  font-size: clamp(15px, 3.2dvh, 36px);
+  background: #0d0505aa;
+  padding: 0.2em 0.6em;
+  border-bottom: 1px solid #89613c;
+}
+.target:before {
+  content: '';
+  display: block;
+  padding-top: 6dvh;
+  background-size: auto 6dvh;
+}
+.throw {
+  top: 44%;
+  width: min(90vw, 102dvh);
+  height: min(32dvh, 30vw);
+  cursor: pointer;
+}
+.values {
+  top: 64%;
+  width: min(87vw, 99dvh);
+}
+.values > div {
+  display: flex;
+  justify-content: space-around;
+  margin: 0;
+  gap: 0;
+}
+.match footer {
+  bottom: max(2dvh, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.match nav {
+  font-size: clamp(14px, min(3dvh, 2vw), 32px);
+  background: #10090bd9;
+  padding: 0.3em 0;
+  border-bottom: 1px solid #b2844b;
+}
+.match nav p {
+  flex: 1;
+}
+.actions {
+  font-size: clamp(16px, min(3.65dvh, 2.45vw), 38px);
+  padding-top: 1.5dvh;
+}
+.actions span {
+  flex: 1;
+  font-size: 0.8em;
+  color: #e8b26b;
+}
+.actions strong {
+  display: block;
+  font-size: 1.35em;
+  color: #fff4d8;
+}
+.actions .seal {
+  width: 20%;
+  min-height: 9dvh;
+}
+.inn .nox-range {
+  height: 14px;
+  background: linear-gradient(#88daff, #2a78c8) left/0 100% no-repeat #120c0d;
+  border: 2px ridge #ac7c45;
+  margin-block: 15px;
+}
+.inn .nox-range-sfx {
+  background-image: linear-gradient(#ffe785, #da6a11);
+}
+.inn .nox-range::-webkit-slider-runnable-track {
+  background: none;
+}
+.inn .nox-range::-moz-range-track {
+  background: none;
+}
+@media (max-aspect-ratio: 3/2) {
+  .table-art {
+    top: 45%;
+    width: 139vw;
+  }
+
+  .match header,
+  .match footer {
+    width: calc(100vw - 2 * var(--edge));
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .lobby {
+    left: 25%;
+  }
+  .showcase {
+    display: none;
+  }
+  .table-art {
+    width: 165vw;
+    top: 45%;
+    mask-image: linear-gradient(transparent, #000 17%, #000 85%, transparent);
+  }
+  .match header {
+    top: max(4dvh, env(safe-area-inset-top));
+  }
+  .crest {
+    width: 34%;
+    font-size: clamp(15px, 4vw, 27px);
+  }
+  .crest > div:first-child {
+    padding: 0.75em 0.4em;
+    min-height: 8dvh;
+  }
+  .target {
+    padding: 0;
+    font-size: 3.75vw;
+  }
+  .target:before {
+    background-size: 100% auto;
+    padding-top: 8vw;
+  }
+  .match nav {
+    flex-wrap: wrap;
+    font-size: 3.6vw;
+    gap: 0;
+  }
+  .match nav p {
+    order: -1;
+    flex: 0 0 100%;
+    padding-block: 0.6em;
+    font-size: 1.25em;
+  }
+  .match nav button {
+    flex: 1;
+    padding: 0.8em 0.5em;
+  }
+  .actions {
+    flex-wrap: wrap;
+    gap: 0;
+    font-size: 4.5vw;
+  }
+  .actions span {
+    order: -1;
+    flex-basis: 50%;
+    margin-bottom: 1dvh;
+  }
+  .actions strong {
+    display: inline;
+    margin-left: 0.4em;
+  }
+  .actions .seal {
+    width: 33%;
+    padding: 0.9em 0.2em;
+    min-height: 0;
+  }
+  .folio nav {
+    font-size: min(4vw, 22px);
+  }
+  .folio nav button {
+    padding-inline: 0.55em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .match footer {
+    bottom: max(1dvh, env(safe-area-inset-bottom));
+  }
+  .match nav {
+    padding: 0;
+    gap: 0.1em;
+  }
+  .match nav button {
+    padding: 0.55em 0.75em;
+  }
+  .actions {
+    padding-top: 1dvh;
+  }
+  .crest > div:first-child {
+    padding: 0.35em 0.65em;
+  }
+}
+html[data-nox-reduced-motion='true'] .inn :is(.fire, .haunt i, .haunt b, .spark) {
+  animation: none;
+  display: none;
+}
+html[data-nox-reduced-motion='true'] .inn :is(.fire, .haunt i) {
+  display: block;
+}
+html[data-nox-reduced-motion='true'] .inn .meter i {
+  transition: none;
+}
+.inn .nox-range {
+  box-sizing: content-box;
+  padding-block: 12px;
+  background-origin: content-box;
+  background-clip: content-box;
+  border: 0;
+  box-shadow: none;
+  background-color: #493426;
+}
+@media (max-aspect-ratio: 1/1) {
+  .match {
+    background:
+      linear-gradient(#10080acf, #100709f2),
+      url('/tavern/Hide.webp') center/cover;
+  }
+  .values {
+    top: min(62%, 48% + 24vw);
+  }
+  .match footer {
+    bottom: max(4dvh, env(safe-area-inset-bottom));
+  }
+  .match header {
+    top: max(6dvh, env(safe-area-inset-top));
+  }
+  .meter {
+    height: 12px;
+  }
+  .values .nox-die-button {
+    max-width: 90px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .options {
+    grid-template-columns: 1.12fr 1fr;
+  }
+  .inn .nox-chip {
+    min-width: 3.85em;
+    font-size: 16px;
+  }
+}
+/* Both menu screens share the space to the left of the candle group. */
+.lobby {
+  width: max(100vw, 200dvh);
+}
+.showcase {
+  top: 41%;
+  left: 45.5%;
+  width: 35%;
+  height: 55%;
+}
+.inn:not(.match):before {
+  background: linear-gradient(90deg, #090609ce 0%, #09040990 31%, transparent 55%);
+}
+.welcome,
+.setup {
+  position: absolute;
+  left: 27%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(41vw, 68dvh);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.55dvh;
+  font-size: clamp(17px, min(2.6vw, 4.4dvh), 48px);
+}
+.welcome h1,
+.setup h2 {
+  width: 100%;
+  padding-top: 11dvh;
+  background: url('/tavern/panel-crest-top.webp') center top/auto 11dvh no-repeat;
+}
+.welcome h1 img {
+  width: 100%;
+}
+.welcome .seal {
+  width: 77%;
+  min-height: 9.5dvh;
+}
+.welcome .minor {
+  width: 48%;
+  font-size: 0.77em;
+  min-height: 7dvh;
+}
+.rule {
+  margin-inline: auto;
+  font-size: clamp(11px, 2.7dvh, 26px);
+}
+.rule:before,
+.rule:after {
+  background: linear-gradient(90deg, #8c5a27, #dfa452, #8c5a27);
+}
+.setup {
+  width: min(41vw, 65dvh);
+  gap: 1.05dvh;
+  font-size: clamp(15px, min(2vw, 3.55dvh), 34px);
+}
+.setup h2 {
+  padding-top: 7dvh;
+  background-size: auto 7dvh;
+  font-size: 2.4em;
+  line-height: 1;
+}
+.setup .options,
+.setup fieldset {
+  width: 100%;
+  min-width: 0;
+}
+.setup .options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.3dvh;
+}
+.setup fieldset > div,
+.preferences .choice-row > div {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.32em;
+  margin: 0.48em 0 0;
+}
+.inn .nox-kicker {
+  font: 1em Crimson;
+  color: #ebbb77;
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+.setup legend {
+  margin: auto;
+}
+.inn .nox-chip,
+.setup label,
+.setup input {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 2.12em;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  border: 0;
+}
+.inn .nox-chip-active {
+  background-image: url('/tavern/Blood.webp');
+}
+.setup fieldset:first-child .nox-chip-active {
+  background-image: url('/tavern/Amber.webp');
+}
+.setup label {
+  flex: 1.18;
+}
+.setup .nox-number-input {
+  background: transparent url('/tavern/Iron.webp') center/100% 100% no-repeat;
+  text-align: center;
+  font-family: Crimson;
+  color: #ffecc6;
+  font-variant-numeric: tabular-nums;
+}
+.setup .nox-number-input:not(:placeholder-shown) {
+  background-image: url('/tavern/Amber.webp');
+}
+.setup input::placeholder {
+  color: #d2bb99;
+  opacity: 1;
+}
+.setup .options div > button[aria-pressed] {
+  width: 54%;
+  margin-top: 0.4em;
+}
+.setup button i {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  border: 1px solid #ad7942;
+  background: #100812;
+  width: 1em;
+  height: 1em;
+  font: normal 0.9em Crimson;
+  margin-right: 0.45em;
+}
+.setup p {
+  font-size: 0.94em;
+  color: #e3c697;
+}
+.setup nav {
+  width: 80%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1dvh 0.4em;
+}
+.setup nav .red {
+  grid-column: 1/-1;
+  grid-row: 1;
+  width: 82%;
+  justify-self: center;
+  font-size: 1.24em;
+}
+.setup nav .seal:not(.red) {
+  font-size: 0.9em;
+}
+.inn .veil,
+.inn .nox-modal-backdrop {
+  background: #070309ac;
+  backdrop-filter: blur(3px);
+  z-index: 30;
+}
+.inn .folio {
+  background-color:#180f0c;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(94vw, 29em);
+  max-height: 96dvh;
+  overflow: auto;
+  padding: 1.75em 2.2em;
+  text-align: center;
+  font-size: clamp(16px, min(3.55dvh, 3.8vw), 28px);
+  border: 1px solid #66482a;
+  outline: 0;
+  box-shadow:
+    0 12px 50px #000b,
+    inset 0 0 3em #060304;
+  background:
+    url('/tavern/panel-crest-top.webp') center top/6.5em auto no-repeat,
+    url('/tavern/panel-crest-bottom.webp') center bottom/4em auto no-repeat,
+    url('/tavern/panel-corner-tl.webp') left top/3em auto no-repeat,
+    url('/tavern/panel-corner-tr.webp') right top/3em auto no-repeat,
+    url('/tavern/panel-corner-bl.webp') left bottom/3em auto no-repeat,
+    url('/tavern/panel-corner-br.webp') right bottom/3em auto no-repeat,
+    url('/tavern/panel-rail-top.webp') center 0.12em / calc(100% - 3.8em) 1em no-repeat,
+    url('/tavern/panel-rail-bottom.webp') center bottom 0.1em / calc(100% - 3.8em) 1em no-repeat,
+    url('/tavern/panel-rail-left.webp') 0.15em center/1em calc(100% - 4em) no-repeat,
+    url('/tavern/panel-rail-right.webp') right 0.15em center/1em calc(100% - 4em) no-repeat,
+    linear-gradient(#1b1013a8, #110b0bd6),
+    url('/tavern/Hide.webp') center/cover,
+    #180f0c;
+}
+.inn .folio h2 {
+  font-size: 2em;
+  line-height: 1.15;
+  margin: 0 0 0.1em;
+}
+.folio .rule {
+  font-size: 0.72em;
+  width: 100%;
+  margin-block: 0.2em;
+}
+.inn .preferences {
+  width: min(95vw, 26em);
+}
+.preferences .nox-settings-body {
+  gap: 0.46em;
+}
+.preferences .choice-row,
+.volume {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.preferences .choice-row > span,
+.volume > .nox-kicker {
+  width: 34%;
+  float: left;
+  line-height: 2em;
+  color: #ffe4b2;
+  letter-spacing: 0;
+}
+.preferences .choice-row > div,
+.volume > div {
+  margin: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.35em;
+}
+.volume > div > span {
+  font: 1em Crimson;
+  width: 2.4em;
+}
+.preferences .nox-range {
+  appearance: none;
+  min-width: 0;
+  margin: 0;
+  flex: 1;
+  height: 2.3em;
+  padding-block: 0.94em;
+  box-sizing: border-box;
+  cursor: pointer;
+  background-clip: content-box;
+  background-origin: content-box;
+  border: none;
+  background-color: #382331;
+  filter: drop-shadow(0 1px 1px black);
+}
+.preferences .nox-range::-webkit-slider-runnable-track {
+  height: 0.54em;
+  box-sizing: border-box;
+  border: 1px solid #ac7744;
+  box-shadow: inset 0 0 2px #361409;
+  background: none;
+}
+.preferences .nox-range::-webkit-slider-thumb {
+  height: 1.75em;
+  width: 1.75em;
+  margin-top: calc(-0.605em - 1px);
+}
+.preferences .nox-range::-moz-range-thumb {
+  height: 1.75em;
+  width: 1.75em;
+}
+.preferences .toggles > label:last-child {
+  justify-content: center;
+  flex-direction: row-reverse;
+  gap: 0.5em;
+  border: 0;
+  padding: 0;
+  margin: auto;
+  font-size: 1em;
+  font-family: Almendra;
+  background: url('/tavern/Iron.webp') center/100% 100% no-repeat;
+  width: 65%;
+  height: 2.15em;
+  cursor: pointer;
+}
+.preferences .toggles > label:last-child span + span {
+  display: none;
+}
+.preferences .nox-checkbox {
+  width: 1.2em;
+  height: 1.2em;
+}
+.folio > .seal {
+  min-width: 46%;
+  margin-top: 0.6em;
+}
+.folio nav {
+  margin-top: 1em;
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .lobby {
+    left: 36%;
+    width: 190dvh;
+  }
+  .setup,
+  .welcome {
+    left: 26%;
+    width: 44vw;
+  }
+  .setup {
+    gap: 2dvh;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .welcome,
+  .setup {
+    left: 50%;
+    width: min(90vw, 65dvh);
+    background: #0b0607c9;
+    box-shadow: 0 0 60px 30px #0b0607c9;
+  }
+  .welcome {
+    font-size: min(6vw, 4.4dvh);
+  }
+  .setup {
+    font-size: min(5vw, 3.6dvh);
+    gap: 1.6dvh;
+  }
+  .inn .folio {
+  background-color:#180f0c;
+    padding: 2em 1.4em;
+  }
+  .preferences .choice-row > span,
+  .volume > .nox-kicker {
+    width: 37%;
+    line-height: 1;
+  }
+  .preferences .nox-settings-body {
+    gap: 0.85em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .setup {
+    gap: 0.55dvh;
+    font-size: min(3.95dvh, 2.2vw);
+  }
+  .setup fieldset > div {
+    margin-top: 0.2em;
+  }
+  .setup .options {
+    gap: 0.6dvh;
+  }
+  .setup .options div > button[aria-pressed] {
+    margin-top: 0.15em;
+  }
+  .inn .preferences {
+    font-size: clamp(13px, 3.75dvh, 18px);
+    width: min(82vw, 30em);
+    padding: 1.65em 2.3em;
+  }
+  .preferences .nox-settings-body {
+    gap: 0.23em;
+  }
+  .preferences .nox-chip {
+    height: 2em;
+  }
+  .preferences .rule {
+    margin-block: 0;
+  }
+  .preferences > .seal {
+    margin-top: 0.2em;
+  }
+}
+.match {
+  --span: min(86vw, 90dvh);
+  --row: calc(var(--span) * 0.953);
+}
+.throw {
+  width: var(--span);
+  height: calc(var(--span) * 0.33);
+  top: 43%;
+}
+.values {
+  top: calc(43% + var(--span) * 0.151);
+}
+.values .nox-die-button {
+  width: calc(var(--row) / 8);
+  height: clamp(28px, 5dvh, 46px);
+  font-size: clamp(16px, 2.9dvh, 32px);
+  border: 0;
+  box-shadow: none;
+  background: transparent url('/tavern/Iron.webp') center/100% 100% no-repeat;
+}
+.values .nox-die-scoring {
+  background-image: url('/tavern/Amber.webp');
+}
+.values .nox-die-selected {
+  outline: 0;
+  background-image: url('/tavern/Blood.webp');
+  filter: drop-shadow(0 0 5px #ffbd52);
+}
+.values:has(button:disabled) button {
+  visibility: hidden;
+}
+.match .target {
+  border: none;
+  background: radial-gradient(ellipse, #0c0504ad, transparent 74%);
+  padding: 0 0.4em 0.4em;
+}
+.pips {
+  display: flex;
+  justify-content: center;
+  gap: 0.24em;
+  margin-top: 0.32em;
+}
+.pips i,
+.setup button i {
+  border: 1px solid #815d36;
+  background: #1a110c;
+}
+.pips i {
+  width: 0.42em;
+  height: 0.42em;
+  transform: rotate(45deg);
+}
+.pips i.lit {
+  background: radial-gradient(#ffe69e, #a8601f 50%, #110905);
+  box-shadow: 0 0 5px #f49f44;
+}
+.crest {
+  width: 25%;
+}
+.crest strong {
+  border-left: 1px solid #c694533d;
+  padding-left: 0.5em;
+  min-width: 40%;
+  font-family: Crimson;
+}
+.meter {
+  height: clamp(10px, 2.7dvh, 29px);
+  border: 2px solid #805338;
+  box-shadow:
+    0 1px 3px #000,
+    inset 0 0 3px #000,
+    0 0 0 1px #e1b06b;
+  border-radius: 4px;
+  background: repeating-linear-gradient(105deg, #231428, #35203b 11%, #231428 17%);
+}
+.meter:before,
+.meter:after {
+  height: 140%;
+  rotate: 0deg;
+  border: 0;
+  background: url('/tavern/slider-thumb-rune.webp') center/contain no-repeat;
+  filter: drop-shadow(0 1px 2px black);
+}
+.meter i {
+  position: relative;
+  background: linear-gradient(#2c114d, #b968fe 24%, #7636be 60%, #d1a2ff 86%, #430774);
+  box-shadow: 0 0 0.45em #b65bff85;
+  overflow: hidden;
+}
+.meter i:before,
+.meter i:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, #fcebff 1%, transparent 10%),
+    radial-gradient(ellipse at 72% 29%, #eac0ff 2%, transparent 9%),
+    radial-gradient(ellipse at center, #7f22fb, transparent 67%);
+  background-size: 2.4em 100%;
+  animation: flux 4s linear infinite;
+}
+.meter i:after {
+  background: linear-gradient(100deg, transparent 10%, #f6cbff85, transparent 82%);
+  animation: sheen 3s ease-in-out infinite;
+  width: 1em;
+}
+.cpu .meter i {
+  transform: scaleX(-1);
+}
+.meter:not([aria-valuenow='0']) i {
+  border-right: 2px solid #f3defe;
+}
+@keyframes sheen {
+  from {
+    left: -1em;
+  }
+  to {
+    left: 100%;
+  }
+}
+.haunt i,
+.haunt i + i {
+  width: 1.85cqw;
+  height: 1.49cqw;
+  background: radial-gradient(ellipse, #fff5ff 1%, #efb7ff 9%, #b351ffb3 22%, #7927ff63 46%, transparent 72%);
+  box-shadow: none;
+  rotate: -17deg;
+  mix-blend-mode: screen;
+}
+.haunt i {
+  left: 23.53%;
+  top: 36.55%;
+}
+.haunt i + i {
+  left: 26.01%;
+  top: 35.21%;
+}
+.haunt b {
+  filter: blur(0.46cqw);
+}
+.fire {
+  background: radial-gradient(ellipse at 50% 80%, #fffcdd 9%, #ffe783 37%, #ff9b0a 60%, #f6690700 81%);
+  border-radius: 95% 5% 65% 40%;
+  box-shadow:
+    0 0 0.55cqw #ffa52180,
+    0 0 1.7cqw 0.38cqw #ff680440;
+}
+.fire:after {
+  content: '';
+  position: absolute;
+  inset: 9% 12% -3%;
+  border-radius: 90% 15% 70% 50%;
+  background: linear-gradient(transparent, #ffffde);
+  transform: skew(-6deg);
+}
+@media (max-aspect-ratio: 1/1) {
+  .match {
+    --span: 99vw;
+  }
+  .throw {
+    top: 48%;
+  }
+  .values {
+    top: calc(48% + 21vw);
+  }
+  .values .nox-die-button {
+    height: 42px;
+  }
+  .crest {
+    width: 34%;
+  }
+  .crest strong {
+    padding-left: 0.2em;
+  }
+}
+html[data-nox-reduced-motion='true'] .meter i:before,
+html[data-nox-reduced-motion='true'] .meter i:after {
+  animation: none;
+}
+.inn .nox-chip,
+.setup .nox-number-input,
+.inn .nox-die-button {
+  border-image: none;
+  image-rendering: auto;
+}
+.setup .options {
+  text-align: center;
+}
+.setup .options div > button[aria-pressed] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.setup label,
+.setup label .nox-number-input {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.setup label .nox-number-input {
+  font-size: inherit;
+  min-width: 0;
+  padding: 0 0.35em;
+}
+.inn .preferences .nox-settings-body {
+  margin: 0.5em 0;
+  max-width: none;
+}
+.preferences .choice-row > span,
+.volume > .nox-kicker {
+  width: 37%;
+  font-size: 0.94em;
+}
+.preferences .choice-row .nox-chip {
+  font-size: 0.96em;
+}
+.preferences .volume > div {
+  min-width: 0;
+}
+.preferences .volume > div > span {
+  white-space: nowrap;
+}
+.preferences .nox-range {
+  min-width: 0;
+}
+.inn .preferences .toggles > label:last-child {
+  padding: 0;
+}
+.meter i:before {
+  background: url('/tavern/current.svg') 0 center/7em 100% repeat-x;
+}
+@keyframes flux {
+  to {
+    background-position: 7em center;
+  }
+}
+.match[data-level='3'] .meter i {
+  box-shadow:
+    0 0 0.45em #b65bff,
+    0 0 0.15em #e1ccff;
+}
+.match header {
+  width: min(78vw, var(--usable));
+}
+.match nav {
+  background: linear-gradient(90deg, transparent, #10090bc9 16%, #10090be6 84%, transparent);
+  border-image: linear-gradient(90deg, transparent, #c49b58 18%, #e0ad5e 50%, #c49b58 82%, transparent) 1;
+}
+.match nav:after {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 50%;
+  color: #dda75b;
+}
+.match nav {
+  position: relative;
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .lobby {
+    left: 53%;
+    width: 200dvh;
+  }
+  .showcase {
+    left: 48%;
+    width: min(30%, 50vw);
+    top: 43%;
+  }
+  .welcome,
+  .setup {
+    width: 43vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .match header {
+    width: calc(100vw - 2 * var(--edge));
+  }
+  .preferences .choice-row > span,
+  .volume > .nox-kicker {
+    font-size: 0.9em;
+  }
+  .inn .preferences .nox-settings-body {
+    margin: 1em 0;
+  }
+  .preferences .choice-row > span {
+    line-height: 1.1;
+  }
+  .preferences .choice-row .nox-chip {
+    font-size: 0.95em;
+  }
+  .match nav:after {
+    display: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .inn .preferences .nox-settings-body {
+    margin: 0;
+  }
+  .inn .preferences {
+    font-size: 3.98dvh;
+  }
+  .setup button,
+  .setup .nox-chip {
+    min-height: 7.5dvh;
+  }
+}
+.inn .veil .folio {
+  width: min(92vw, 22em);
+  padding-block: 2.1em;
+}
+.inn .veil .folio nav {
+  margin-top: 0.75em;
+}
+@media (max-aspect-ratio: 1/1) {
+  .inn .preferences {
+    font-size: clamp(16px, 4.35vw, 25px);
+  }
+  .preferences .choice-row > span,
+  .volume > .nox-kicker {
+    width: 36%;
+  }
+  .preferences .choice-row > div {
+    gap: 0.15em;
+  }
+  .preferences .choice-row .nox-chip {
+    font-size: 0.92em;
+    min-height: 38px;
+  }
+  .preferences .volume > div {
+    gap: 0.2em;
+  }
+}
+
+.phone-pause, .pause-more, .phone-bonus, .tap-option, .table-tap {display:none}
+
+/* The optional empty-table gesture follows a phone through rotation. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px) and (max-width:1000px),
+       (pointer:coarse) and (orientation:portrait) and (max-width:540px) and (max-height:1000px) {
+  .phone-pause::before {
+    content:"";
+    position:absolute;
+    inset:4%;
+    clip-path:polygon(17% 0,83% 0,100% 17%,100% 83%,83% 100%,17% 100%,0 83%,0 17%);
+    background:radial-gradient(#251a19a1,#090605ed),url('/tavern/Hide.webp') center/cover;
+  }
+  .phone-pause svg {position:relative;width:100%;height:100%}
+  .table-tap {
+    display:block;position:absolute;inset:23% var(--edge) 34%;
+    touch-action:manipulation;user-select:none;
+  }
+  .preferences .toggles {display:flex;gap:.45em;justify-content:center}
+  .inn .preferences .toggles > label {
+    display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;
+    width:auto;flex:1;gap:.32em;min-height:40px;height:2.6em;
+    font: .94em Almendra;white-space:nowrap;cursor:pointer;
+    background:transparent url('/tavern/Iron.webp') center/100% 100% no-repeat;
+  }
+  .preferences .toggles .nox-checkbox {width:1.05em;height:1.05em}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:540px){
+  .preferences .toggles {flex-direction:column;align-items:stretch;padding-inline:12%}
+}
+
+/* Landscape phones. Leave space below the action row for browser gestures. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px) and (max-width:1000px) {
+  .inn.match {
+    --side:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+    --bottom:max(28px,calc(env(safe-area-inset-bottom) + 12px),7dvh);
+    --span:min(74vw,158dvh);
+    --row:calc(var(--span) * .953);
+    user-select:none;-webkit-user-select:none;
+  }
+  .match .table-art {
+    width:100vw;aspect-ratio:2;top:calc(31dvh + 6.7vw);
+    background-image:url('/tavern/TableLandscape.webp');
+  }
+  .match .haunt i {left:8.1%;top:34.3%;width:3.1cqw;height:2.5cqw}
+  .match .haunt i+i {left:12.05%;top:32.4%}
+  .match .haunt b {left:8%}
+  .match .haunt b+b {left:12%}
+  .match .haunt b:last-child {left:10%}
+  .match header {
+    width:calc(100vw - 2 * var(--side) - 138px);
+    top:max(2.4dvh,env(safe-area-inset-top));
+  }
+  .match header .crest {
+    width:min(37%,29vw);
+    font-size:clamp(16px,min(2.45vw,4.7dvh),24px);
+  }
+  .match header .crest>div:first-child {
+    display:grid;
+    grid-template-columns:55% 45%;
+    padding:.3em 10%;
+    min-height:14dvh;
+    line-height:1.04;
+  }
+  .match .crest small {margin-top:.31em;font-size:.74em;line-height:1}
+  .match .crest strong {
+    padding:0;line-height:1.45;font-size:1.31em;
+    font-variant-numeric:tabular-nums;
+  }
+  .match .target{font-size:clamp(15px,min(2.25vw,4.5dvh),22px);padding:0;line-height:1.18}
+  .match .target:before {background-size:auto 6.8dvh;padding-top:7.6dvh}
+  .match .pips{margin-top:.44em;gap:.36em}
+  .match .meter {height:clamp(9px,2.55dvh,14px);margin-top:1dvh}
+  .phone-pause {
+    display:grid;
+    position:absolute;
+    right:var(--side);
+    top:max(2.4dvh,env(safe-area-inset-top));
+    width:clamp(48px,14dvh,60px);
+    aspect-ratio:1;
+    padding:0;
+    background:none;
+  }
+  .match .throw,.match .values {top:43.5%;height:calc(var(--span) * .33)}
+  .match .values {pointer-events:none;display:grid;align-items:center}
+  /* Use the accessible die buttons as contiguous touch targets over the meshes. */
+  .match .values .nox-die-button {
+    pointer-events:auto;flex:1;max-width:none;min-width:0;height:calc(var(--span) * .212);
+    color:transparent;background:none;filter:none;text-shadow:none;box-shadow:none;
+    translate:none;transition:none;touch-action:manipulation;padding:0;
+  }
+  .match .values .nox-die-button:focus-visible {outline:2px solid #ffc669}
+  .match footer{
+    width:min(86vw,calc(100vw - 2 * var(--side)));bottom:var(--bottom);
+    display:flex;flex-direction:column;gap:1.25dvh
+  }
+  .match footer nav button,.match .selected-total{display:none}
+  .match footer nav {font-size:clamp(16px,4.35dvh,21px);line-height:1.15;padding:.22em 0 .4em}
+  .match footer nav p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .match .actions {
+    display:grid;grid-template-columns:.75fr repeat(3,1fr);gap:clamp(8px,1.55vw,18px);
+    padding:0;font-size:clamp(18px,5dvh,26px)
+  }
+  .match .actions .seal {width:100%;height:clamp(50px,13.4dvh,64px);padding:0 .45em}
+  .match .actions .phone-bonus{display:inline;font-style:normal;color:#ffe8a6}
+  .match .actions span{font-size:.85em}
+  .match .actions strong{font-size:1.35em}
+  .match .seal:active:not(:disabled){transform:scale(.97)}
+  .inn.match .veil .paused {width:min(88vw,28em);padding:1.65em 2em}
+  .match .paused nav {display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:none;border:0;padding:0}
+  .match .paused nav:after{display:none}
+  .match .paused nav button {display:block;min-height:44px;font-size:clamp(16px,4.5dvh,22px)}
+  .match .paused nav button:first-child{grid-column:1/-1;width:65%;justify-self:center;background-image:url('/tavern/Blood.webp')}
+  .match .paused nav button:last-child{color:#ffb99f}
+  .inn.match .veil .folio:not(.paused) nav button{min-height:44px;font-size:18px}
+  .match .folio ol{max-height:34dvh}
+  .inn .preferences .toggles>label:last-child{width:auto;margin:0;height:2.6em}
+}
+
+.preferences > .install-help {
+  margin-right: 3%;
+}
+.preferences > .install-help,
+.preferences > .install-help ~ .seal {
+  padding-inline: 0.35em;
+  min-height: 44px;
+}
+.inn .preferences .install-guide {
+  position: fixed;
+  margin: 0;
+  color: #ffebc5;
+  font-size: clamp(16px, 2.8dvh, 20px);
+  width: min(94vw, 23em);
+  padding: 2em 1.8em;
+}
+.install-guide::backdrop {
+  background: #070304e6;
+}
+.install-guide img {
+  margin: 0.7em auto;
+  border-radius: 20%;
+  outline: 1px solid #ae763b;
+}
+.inn .install-guide ol {
+  list-style: decimal;
+  text-align: left;
+  padding-left: 1.4em;
+  line-height: 1.5;
+  max-height: none;
+}
+.install-guide li::marker,
+.install-guide strong {
+  color: #ffc878;
+}
+@media (max-height: 500px) {
+  .install-guide img {
+    display: none;
+  }
+}
+.inn .install-guide h2 {
+  font-size: min(1.65em, 8vw);
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 540px) {
+  .inn .preferences .toggles > label:last-child {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.inn .rulebook {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 46em);
+  height: min(94dvh, 42em);
+  -webkit-text-size-adjust: 100%;
+  padding: 2em;
+  font-size: clamp(16px, 2.25dvh, 21px);
+}
+.rulebook .chapters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .35em;
+  margin: .35em 0 .7em;
+}
+.rulebook .chapters button {
+  padding: 0;
+  min-height: max(44px, 2.6em);
+  font-size: 1.12em;
+}
+.rulebook .rule-pages {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b3804f #180f0c;
+  scrollbar-width: thin;
+  border-block: 1px solid #815b32;
+  padding: .7em .4em;
+  text-align: left;
+  color: #ead9bb;
+  font: 1em/1.32 Crimson;
+}
+.rulebook .rule-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6em;
+}
+.rulebook h3, .rulebook strong {
+  font: 1.08em/1.12 Almendra;
+  color: #ffce81;
+}
+.rulebook h3 {
+  font-size: 1.24em;
+  margin-bottom: .28em;
+}
+.rulebook p + h3 { margin-top: .8em; }
+.rulebook p + p, .rulebook table + p { margin-top: .5em; }
+.rulebook > .seal { align-self: center; min-height: 44px; }
+.rulebook table {
+  width: 100%;
+  text-align: center;
+  font-size: .95em;
+  font-variant-numeric: tabular-nums;
+}
+.rulebook th { color: #ffd48c; }
+.rulebook tr { border-bottom: 1px solid #67442e; height: 2em; }
+.rulebook tr:nth-child(odd) { background: #61321536; }
+.practice { max-width: 32em; margin: auto; text-align: center; }
+.practice-dice {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .35em;
+  margin: 1em auto .6em;
+  max-width: 24em;
+}
+.practice-dice button {
+  aspect-ratio: 1;
+  border-radius: 14%;
+  background: linear-gradient(140deg, #392532, #09080e 70%);
+  color: #ffe4af;
+  border: 3px double #c88943;
+  box-shadow: inset 0 0 6px #030105;
+}
+.practice-dice button[aria-pressed=true] {
+  background: radial-gradient(#963021, #501210);
+  border-color: #ffe39d;
+  box-shadow: 0 0 10px #e9974f96;
+  translate: 0 -5px;
+}
+.practice-result {
+  background: linear-gradient(90deg, transparent, #0008, transparent);
+  padding: .6em 0;
+  margin-bottom: .6em;
+  border-block: 1px solid #765131;
+}
+.practice-result strong { display: block; font-size: 1.35em; margin-bottom: .2em; }
+@media (max-width: 700px) {
+  .inn .rulebook { padding-inline: 5vw; }
+  .rulebook .rule-columns { grid-template-columns: 1fr; gap: .8em; }
+  .rulebook .chapters button { font-size: clamp(13px, 4vw, 17px); }
+  .practice-dice { grid-template-columns: repeat(3, 1fr); max-width: 12em; gap: .7em; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .inn .rulebook { padding-block: 1.45em; font-size: 16px; }
+  .inn .rulebook h2 { font-size: 1.45em; }
+  .rulebook .chapters { margin: 0 0 .25em; }
+  .rulebook > .seal { margin-top: .22em; padding: 0; }
+  .practice-dice { grid-template-columns: repeat(6, 1fr); max-width: 20em; }
+}
+@media (min-width: 701px) and (max-height: 540px) {
+  .rulebook .rule-pages { padding-block: .4em; }
+  .rulebook .practice {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 1em;
+    align-items: center;
+  }
+  .practice > * { grid-column: 1; }
+  .practice .practice-dice { width: 100%; margin-block: .35em; }
+  .practice .practice-result { padding: .1em; margin: 0; line-height: 1.15; }
+  .practice > p:last-child { grid-column: 2; grid-row: 2 / 4; text-align: left; }
+  .practice > p:first-of-type { grid-column: 2; grid-row: 1; text-align: left; color: #ffce81; }
+}

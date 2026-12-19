@@ -1,0 +1,10 @@
+services:
+  nox-dice:
+    image: ghcr.io/mapherez/nox-dice:${NOX_DICE_TAG:-latest}
+    pull_policy: always
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "${NOX_BIND:-127.0.0.1}:${NOX_PORT:-8897}:8080"

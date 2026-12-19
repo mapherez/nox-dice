@@ -1,5 +1,11 @@
 # 02 — Game Rules and Scoring
 
+## Current Web edition
+
+Classic also supports Endless. Scores accumulate without triggering a winner or CPU endgame strategy. Leave Match and Concede end the session. Pause, History and Rules suspend CPU actions.
+
+## Original specification
+
 ## Base rules
 
 NoX Dice uses six six-sided dice.

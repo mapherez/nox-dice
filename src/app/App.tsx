@@ -9,6 +9,7 @@ type AppScreen = 'menu' | 'game';
 export function App() {
   useSettingsEffects();
 
+  const [endless, setEndless] = useState(false);
   const [screen, setScreen] = useState<AppScreen>('menu');
   const difficulty = useGameSetupStore((state) => state.difficulty);
   const targetScore = useGameSetupStore((state) => state.targetScore);
@@ -18,9 +19,10 @@ export function App() {
   const config = useMemo(
     () => ({
       targetScore,
+      endless,
       difficulty,
     }),
-    [difficulty, targetScore],
+    [difficulty, targetScore, endless],
   );
 
   if (screen === 'game') {
@@ -32,7 +34,10 @@ export function App() {
       difficulty={difficulty}
       targetScore={targetScore}
       onDifficultyChange={setDifficulty}
-      onStartGame={() => setScreen('game')}
+      onStartGame={(mode) => {
+        setEndless(mode);
+        setScreen('game');
+      }}
       onTargetScoreChange={setTargetScore}
     />
   );

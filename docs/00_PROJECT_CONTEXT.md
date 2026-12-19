@@ -15,7 +15,7 @@ The player rolls dice, selects scoring dice, accumulates temporary turn points, 
 - Browser-first game.
 - PvE only for the initial version.
 - No PvP in the first implementation.
-- Visual direction: **3D modern dark fantasy pixel art**.
+- Visual direction: **realistic candlelit dark fantasy**.
 - The game should feel polished, animated, and visually appealing.
 - Dice must be physically/visually animated in 3D.
 - UI must be clear, modern, thematic, and easy to understand.
@@ -32,7 +32,7 @@ The player rolls dice, selects scoring dice, accumulates temporary turn points, 
 - Local PvP.
 - Account system.
 - Leaderboards.
-- Mobile app packaging.
+- Native app packaging.
 - Monetization.
 - Cosmetic shop.
 - Procedural campaign mode.
@@ -50,7 +50,6 @@ Keywords:
 - candlelit table
 - obsidian dice
 - glowing runes
-- pixel-art post-processing
 - tactile dice rolls
 - satisfying UI feedback
 - tense risk/reward decisions

@@ -10,9 +10,7 @@ A polished browser-first 3D dark fantasy dice game where players gamble turn poi
 
 ## Target platform
 
-- Primary: desktop browser.
-- Secondary: tablet browser after the core prototype is stable.
-- Mobile support is desirable but not required for Milestone 1.
+Desktop and tablet browsers, plus touch phones in portrait and landscape. The PWA supports standalone launch from the Home Screen.
 
 ## Target player experience
 
@@ -55,12 +53,13 @@ The emotional loop is:
 The main menu must include:
 
 - Game title: `NoX Dice`.
-- Start Game button.
+- Classic opens match setup. Story Mode is a placeholder.
 - Target score selector:
   - `2000`
   - `3000`
   - `5000`
   - Custom numeric input.
+  - Endless, with no winning score.
 - Difficulty selector:
   - `Easy`
   - `Normal`
@@ -76,6 +75,9 @@ Initial settings:
 - SFX volume.
 - Animation speed: `Normal`, `Fast`.
 - Reduced motion toggle.
+- 3D resolution.
+- Optional table taps to roll on phones.
+- Home Screen installation instructions in supported mobile browsers.
 
 Settings can be stored in `localStorage`.
 
@@ -111,16 +113,3 @@ A player does not win merely by holding enough temporary turn points. They must 
 - Target `3000`: medium game.
 - Target `5000`: longer game.
 - Custom values may create very short or very long games.
-
-## First playable prototype definition
-
-The first playable prototype is considered successful if:
-
-- The game starts from a menu.
-- The player can choose target score and CPU difficulty.
-- The player can play full turns against CPU.
-- Dice rolls animate in 3D.
-- Scoring rules are correct and tested.
-- CPU plays fairly.
-- The game ends with a clear win/loss screen.
-- The visual presentation clearly follows dark fantasy 3D pixel-art direction.

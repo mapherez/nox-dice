@@ -39,7 +39,7 @@ export function useGameAudioFeedback({
         noxAudio.play('hot-dice');
         break;
       case 'win':
-        noxAudio.play('win');
+        noxAudio.play(state.winner === 'human' ? 'win' : 'loss');
         break;
       case 'idle':
         break;
@@ -53,8 +53,8 @@ export function useGameAudioFeedback({
   }, [animationSpeed, reducedMotion]);
 }
 
-export function playRollAudio(animationSpeed: AnimationSpeed, reducedMotion: boolean): number {
-  noxAudio.play('roll');
+export function playRollAudio(animationSpeed: AnimationSpeed, reducedMotion: boolean, count: number): number {
+  noxAudio.play('roll', count);
 
   const impactDelayMs = getDiceImpactDelayMs({ animationSpeed, reducedMotion });
 

@@ -181,7 +181,7 @@ Actions must have clear disabled states:
 - Full PvE game is playable.
 - All rule tests pass.
 - Browser E2E smoke tests pass.
-- Game has dark fantasy 3D pixel-art direction.
+- Game has dark fantasy 3D tavern art direction.
 - CPU difficulties are selectable.
 - Target score presets and custom value work.
 - Hot dice work.

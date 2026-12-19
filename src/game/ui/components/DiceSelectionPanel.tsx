@@ -1,9 +1,11 @@
+import { portraitSlot } from '../../render/portraitLayout';
 import { getPotentialScoringDieIds } from '../../core/scoring';
 import type { Die, PlayerId } from '../../core/types';
 
 type DiceSelectionPanelProps = {
   activePlayer: PlayerId;
   canSelect: boolean;
+  portrait?: boolean;
   dice: Die[];
   onToggleDie: (dieId: string) => void;
 };
@@ -11,6 +13,7 @@ type DiceSelectionPanelProps = {
 export function DiceSelectionPanel({
   activePlayer,
   canSelect,
+  portrait,
   dice,
   onToggleDie,
 }: DiceSelectionPanelProps) {
@@ -25,13 +28,18 @@ export function DiceSelectionPanel({
   }
 
   return (
-    <div className="nox-hud-interactive pointer-events-auto mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6" aria-label="Current roll">
+    <div
+      className="nox-hud-interactive pointer-events-auto mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6"
+      aria-label="Current roll"
+    >
       {dice.map((die, index) => {
+        const slot = portrait ? portraitSlot(index, dice.length) : null;
         const canPotentiallyScore = potentialScoringDieIds.has(die.id);
 
         return (
           <button
             key={die.id}
+            style={slot ? { left: slot.left, top: slot.top } : undefined}
             aria-pressed={die.selected}
             className={`nox-die-button h-14 text-xl font-black transition ${
               die.selected

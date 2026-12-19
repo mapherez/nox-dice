@@ -2,13 +2,13 @@
 
 ## Project identity
 
-You are working on **NoX Dice**, a browser-first PvE 3D dark fantasy pixel-art dice game.
+You are working on **NoX Dice**, a browser-first PvE 3D dark fantasy dice game.
 
 The product owner wants a polished, playable game with clear specs and no low-quality assumptions.
 
 ## Source of truth
 
-Before implementing or changing game behavior, read:
+Before implementing or changing game behavior, read these files in `docs/`:
 
 - `00_PROJECT_CONTEXT.md`
 - `01_PRODUCT_BRIEF.md`
@@ -16,7 +16,6 @@ Before implementing or changing game behavior, read:
 - `03_TECHNICAL_ARCHITECTURE.md`
 - `04_VISUAL_AND_ASSET_DIRECTION.md`
 - `05_AI_OPPONENT_DESIGN.md`
-- `06_IMPLEMENTATION_PLAN.md`
 - `07_TESTING_AND_ACCEPTANCE.md`
 
 ## Non-negotiable constraints
@@ -25,7 +24,7 @@ Before implementing or changing game behavior, read:
 - PvE only for initial version.
 - No PvP until explicitly requested.
 - Game name is `NoX Dice`.
-- Visual style is `3D modern dark fantasy pixel art`.
+- Visual style is `realistic candlelit dark fantasy`.
 - Rules are Farkle-like but exactly as specified.
 - Do not add extra Farkle scoring variants.
 - Hot dice are enabled.
@@ -50,7 +49,7 @@ Before implementing or changing game behavior, read:
 
 - Dice readability is critical.
 - The visual direction must be dark fantasy, not casino/neon gambling.
-- Pixel-art treatment should enhance style without harming clarity.
+- Preserve the tavern artwork and the responsive phone layouts.
 - Animations must feel polished but not slow.
 - Add reduced motion support before final release.
 

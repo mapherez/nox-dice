@@ -1,0 +1,231 @@
+.match[data-layout='portrait'] {
+  --head: max(1.7dvh, env(safe-area-inset-top));
+  --foot: max(28px, 3.2dvh, calc(env(safe-area-inset-bottom) + 10px));
+  --field: min(96vw, 45dvh);
+  --center: 45%;
+  background: #0b0607;
+}
+.match[data-layout='portrait']:before {
+  background: linear-gradient(#080405bd, transparent 23% 60%, #0b0607f5 80%, #070406);
+}
+.match[data-layout='portrait'] .table-art {
+  width: max(100vw, 49dvh);
+  aspect-ratio: 1/2;
+  mask-image: none;
+  top: calc(var(--center) + max(7vw, 3.43dvh));
+  background-image: url('/tavern/TablePortrait.webp');
+}
+.match[data-layout='portrait'] .haunt i {
+  left: 15.65%;
+  top: 25.85%;
+  width: 7cqw;
+  height: 5.7cqw;
+}
+.match[data-layout='portrait'] .haunt i + i {
+  left: 22.8%;
+  top: 24.6%;
+}
+.match[data-layout='portrait'] .haunt b {
+  left: 15%;
+  top: 25%;
+  width: 6cqw;
+}
+.match[data-layout='portrait'] .haunt b + b {
+  left: 22%;
+}
+.match[data-layout='portrait'] .haunt b:last-child {
+  left: 19%;
+}
+
+.match[data-layout='portrait'] header {
+  top: var(--head);
+  width: 96%;
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr 54px 1fr;
+}
+.match[data-layout='portrait'] .crest {
+  width: 100%;
+  font-size: clamp(14px, 4.2vw, 21px);
+}
+.match[data-layout='portrait'] .cpu {
+  grid-column: 3;
+}
+.match[data-layout='portrait'] .crest > div:first-child {
+  padding: 0 10%;
+  min-height: clamp(48px, 6.9dvh, 68px);
+  line-height: 1.04;
+}
+.match[data-layout='portrait'] .crest small {
+  margin-top: 0.22em;
+  font-size: 0.81em;
+}
+.match[data-layout='portrait'] .crest strong {
+  padding: 0;
+  font-size: 1.15em;
+}
+.match[data-layout='portrait'] .meter {
+  height: 10px;
+  margin-top: 4px;
+}
+.match[data-layout='portrait'] .phone-pause {
+  display: grid;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: var(--head);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+}
+.match[data-layout='portrait'] .target {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(100% + 0.55dvh);
+  font-size: clamp(17px, 4.9vw, 24px);
+  line-height: 1.1;
+  white-space: nowrap;
+  padding: 0 1.6em 0.6em;
+  background: radial-gradient(ellipse, #0d0505ea 24%, transparent 72%);
+}
+.match[data-layout='portrait'] .target:before {
+  display: none;
+}
+.match[data-layout='portrait'] .pips {
+  gap: 0.4em;
+  margin-top: 0.37em;
+}
+
+.match[data-layout='portrait'] :is(.throw, .values) {
+  width: var(--field);
+  height: auto;
+  aspect-ratio: 4.55/3.92;
+  top: calc(var(--center) + 2.2dvh);
+  pointer-events: none;
+}
+.match[data-layout='portrait'] .values > div {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.match[data-layout='portrait'] .values .nox-die-button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 30%;
+  height: 39%;
+  max-width: none;
+  pointer-events: auto;
+  visibility: visible;
+  color: transparent;
+  background: none;
+  filter: none;
+  text-shadow: none;
+  box-shadow: none;
+  padding: 0;
+  transition: none;
+}
+.match[data-layout='portrait'] .values button:focus-visible {
+  outline: 2px solid #ffc669;
+}
+.match[data-layout='portrait'] footer {
+  bottom: var(--foot);
+  width: 94%;
+}
+.match[data-layout='portrait'] footer nav {
+  padding: 0;
+  font-size: clamp(15px, 4.3vw, 20px);
+}
+.match[data-layout='portrait'] footer nav p {
+  padding: 0.37em 0;
+  line-height: 1.14;
+  font-size: 1em;
+}
+.match[data-layout='portrait'] footer nav button {
+  display: none;
+}
+.match[data-layout='portrait'] .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1dvh 2vw;
+  padding: 1.3dvh 0 0;
+  font-size: clamp(18px, 5.25vw, 25px);
+}
+.match[data-layout='portrait'] .actions span {
+  font-size: 0.83em;
+  margin: 0;
+  line-height: 1.15;
+}
+.match[data-layout='portrait'] .actions strong {
+  font-size: 1.4em;
+}
+.match[data-layout='portrait'] .actions .seal {
+  width: 100%;
+  height: clamp(50px, 7.3dvh, 70px);
+  padding: 0;
+}
+.match[data-layout='portrait'] .actions button:first-of-type {
+  grid-column: 1/-1;
+  width: 76%;
+  justify-self: center;
+  font-size: 1.22em;
+}
+.match[data-layout='portrait'] .seal:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.match[data-layout='portrait'] .folio nav {
+  display: grid;
+  width: min(100%, 235px); margin-inline:auto; grid-template-columns: 1fr;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.match[data-layout='portrait'] .folio nav button {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 0;
+  font-size: 19px;
+}
+.match[data-layout='portrait'] .paused nav button:first-child {
+  background-image: url('/tavern/Blood.webp');
+}
+.match[data-layout='portrait'] .paused nav button:last-child {
+  color: #ffb99f;
+}
+.match[data-layout='portrait'] .folio ol {
+  max-height: 34dvh;
+}
+.match[data-layout='portrait'] footer nav:after {
+  display: block;
+}
+.match[data-layout='portrait'] .target span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.match[data-layout='portrait'] .target span::before,
+.match[data-layout='portrait'] .target span::after {
+  content: '';
+  height: 1px;
+  width: 1.75em;
+  background: linear-gradient(90deg, transparent, #e3ae63);
+}
+.match[data-layout='portrait'] .target span::after {
+  rotate: 180deg;
+}
+@media (max-height: 700px) {
+  .match[data-layout='portrait'] {
+    --center: 44%;
+    --field: 43dvh;
+  }
+  .match[data-layout='portrait'] .actions {
+    font-size: 18px;
+  }
+  .match[data-layout='portrait'] footer nav p {
+    padding: 0.25em 0;
+  }
+}

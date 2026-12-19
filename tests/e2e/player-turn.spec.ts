@@ -57,6 +57,7 @@ test('player can win a low-target deterministic game after banking', async ({ pa
 
 async function startGame(page: import('@playwright/test').Page, rolls: string, targetScore?: string) {
   await page.goto(`/?testRolls=${encodeURIComponent(rolls)}`);
+  await page.getByRole('button', { name: 'Classic' }).click();
 
   if (targetScore) {
     await page.getByLabel('Custom').fill(targetScore);

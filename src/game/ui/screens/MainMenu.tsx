@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import gameBackgroundUrl from '../../../assets/ui/game-background-generated.png';
+import { Tavern } from '../components/Tavern';
+import { noxAudio } from '../../audio/audioEngine';
+import { useEffect } from 'react';
 import type { Difficulty } from '../../core/types';
 import { TARGET_SCORE_PRESETS } from '../../data/targetScores';
 import { DifficultySelector } from '../components/DifficultySelector';
@@ -11,7 +13,7 @@ type MainMenuProps = {
   difficulty: Difficulty;
   targetScore: number;
   onDifficultyChange: (difficulty: Difficulty) => void;
-  onStartGame: () => void;
+  onStartGame: (endless: boolean) => void;
   onTargetScoreChange: (targetScore: number) => void;
 };
 
@@ -24,60 +26,83 @@ export function MainMenu({
 }: MainMenuProps) {
   const [openModal, setOpenModal] = useState<'rules' | 'settings' | null>(null);
 
+  const [setup, setSetup] = useState(false);
+  const [endless, setEndless] = useState(false);
+  useEffect(() => {
+    noxAudio.music(0);
+  }, []);
   return (
-    <main className="nox-menu-bg relative min-h-screen overflow-hidden text-stone-100">
-      <img
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
-        src={gameBackgroundUrl}
-      />
-      <div className="nox-menu-shade absolute inset-0" />
-      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-5 py-8">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(34rem,0.92fr)]">
-          <div>
-            <p className="nox-kicker">Cursed Tavern Dice</p>
-            <h1 className="nox-title mt-4 text-6xl font-black tracking-normal text-[#d9c6a1] drop-shadow-[0_0_24px_rgba(216,138,61,0.28)] md:text-8xl">
-              NoX Dice
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#d9c6a1]">
-              Bank points against a fair CPU opponent, or risk the turn score on another
-              throw across the rune-lit table.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button className="nox-button nox-button-primary" type="button" onClick={onStartGame}>
-                Start Game
-              </button>
-              <button className="nox-button nox-button-secondary" type="button" onClick={() => setOpenModal('rules')}>
-                Rules
-              </button>
-              <button className="nox-button nox-button-secondary" type="button" onClick={() => setOpenModal('settings')}>
-                Settings
-              </button>
-            </div>
+    <main className="inn">
+      <Tavern menu />
+      {!setup ? (
+        <section className="welcome">
+          <h1>
+            <img src="/tavern/Wordmark.webp" alt="NoX Dice" />
+          </h1>
+          <div className="rule" aria-hidden="true">
+            ✦
           </div>
-
-          <div className="nox-panel nox-ornate-panel nox-setup-panel text-left shadow-2xl shadow-black/50">
-            <div className="nox-panel-heading mb-6 border-b border-stone-700/60 pb-5">
-              <p className="nox-kicker">Match Setup</p>
-              <p className="mt-2 text-sm text-[#b99a65]">
-                Choose a target and CPU temperament before sitting at the table.
-              </p>
-            </div>
-
-            <div className="grid gap-6">
+          <button className="seal red" onClick={() => setSetup(true)}>
+            Classic
+          </button>
+          <button className="seal" title="Coming soon" disabled>
+            Story Mode
+          </button>
+          <button className="seal" onClick={() => setOpenModal('settings')}>
+            Settings
+          </button>
+          <button className="seal minor" onClick={() => setOpenModal('rules')}>
+            Rules
+          </button>
+        </section>
+      ) : (
+        <section className="setup">
+          <h2>Classic</h2>
+          <div className="rule" aria-hidden="true">
+            ✦
+          </div>
+          <div className="options">
+            <div>
               <TargetScoreSelector
                 presets={TARGET_SCORE_PRESETS}
+                endless={endless}
                 value={targetScore}
-                onChange={onTargetScoreChange}
+                onChange={(v) => {
+                  setEndless(false);
+                  onTargetScoreChange(v);
+                }}
               />
-              <DifficultySelector value={difficulty} onChange={onDifficultyChange} />
+              <button
+                type="button"
+                className={endless ? 'nox-chip nox-chip-active mt-2' : 'nox-chip mt-2'}
+                aria-pressed={endless}
+                onClick={() => setEndless((value) => !value)}
+              >
+                <i aria-hidden="true">{endless ? '✓' : ''}</i> Endless
+              </button>
             </div>
+            <DifficultySelector value={difficulty} onChange={onDifficultyChange} />
           </div>
-        </div>
-      </section>
-
+          <p>
+            {difficulty === 'hard'
+              ? 'Your opponent takes calculated risks.'
+              : difficulty === 'normal'
+                ? 'Your opponent adapts to the score.'
+                : 'Your opponent plays cautiously.'}
+          </p>
+          <nav>
+            <button className="seal" onClick={() => setSetup(false)}>
+              Back
+            </button>
+            <button className="seal red" onClick={() => onStartGame(endless)}>
+              Start Game
+            </button>
+            <button className="seal" onClick={() => setOpenModal('settings')}>
+              Settings
+            </button>
+          </nav>
+        </section>
+      )}
       {openModal === 'rules' ? <RulesModal onClose={() => setOpenModal(null)} /> : null}
       {openModal === 'settings' ? <SettingsModal onClose={() => setOpenModal(null)} /> : null}
     </main>

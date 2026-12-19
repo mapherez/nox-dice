@@ -8,13 +8,14 @@ describe('App scaffold', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'NoX Dice' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Start Game' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Classic' })).toBeInTheDocument();
   });
 
   it('opens the playable game screen', async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByRole('button', { name: 'Classic' }));
     await user.click(screen.getByRole('button', { name: 'Start Game' }));
 
     expect(screen.getByRole('heading', { name: 'Dice Roll' })).toBeInTheDocument();

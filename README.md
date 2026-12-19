@@ -1,88 +1,36 @@
-# NoX Dice
+<p align="center">
+  <img src="public/icons/nox-512.png" width="176" height="176" alt="A skull with glowing violet eyes above two gold-trimmed obsidian dice">
+</p>
 
-NoX Dice is a browser-first PvE dice game with a 3D modern dark fantasy pixel-art presentation. The player competes against a fair CPU opponent in a Farkle-like risk/reward ruleset using the exact scoring rules in `docs/02_GAME_RULES_AND_SCORING.md`.
+<h1 align="center">NoX Dice</h1>
 
-## Current Prototype
+<p align="center"><em>Six dice. One last roll. Or so you told yourself.</em></p>
 
-- PvE only: human player vs CPU.
-- Difficulty presets: Easy, Normal, Hard.
-- Target score presets: 2000, 3000, 5000, plus custom values.
-- Hot dice enabled.
-- Partial scoring selection enabled.
-- 3D dice table with deterministic logic rolls and visual-only animation.
-- Rules, settings, audio controls, animation speed, and reduced motion support.
+**NoX Dice** is a single-player dice game set in a candlelit tavern. Across the table, a CPU opponent plays by the same rules you do. Between you sits a skull that starts to wake as either of you gets closer to victory.
 
-## Requirements
+## Would you roll again?
 
-- Node.js compatible with the checked-in Vite/React toolchain.
-- `pnpm` 10.x. The lockfile records the package manager version used for this prototype.
+You’ve banked **4,600** points. Your opponent has **4,900**. First to **5,000** wins.
 
-## Install
+This turn, you’ve set aside three 2s, a 1 and a 5. That’s **350 points at stake**, with one die left on the table.
 
-```bash
-pnpm install
-```
+- **Bank** the 350. You’re safe at 4,950, but your opponent needs just 100 to win.
+- **Roll** the last die. A 1 or a 5 gives you enough to bank the win. Anything else costs you the entire turn.
 
-## Run
+The music picks up. Violet smoke curls from the skull. Your move.
 
-```bash
-pnpm dev
-```
+## At the table
 
-Then open the local URL printed by Vite.
+Choose **Classic** and race to 2,000, 3,000, 5,000 or a target of your own. Choose **Endless** to keep playing without a finish line. Your opponent has three difficulty levels, from **Easy** through **Normal** to **Hard**.
 
-## Build
+You decide which scoring dice to keep. Sometimes taking fewer points leaves you a better roll. Score all six dice in one turn and you get **Hot Dice**. All six come back, and you can keep building the same pot.
 
-```bash
-pnpm build
-```
+New to the game? Open **Rules → Try a Roll** and tap the dice. You’ll see what each selection earns, why a combination fails and how many dice you’d have left to roll. Practice costs you nothing.
 
-The build runs TypeScript first and then creates the production bundle in `dist/`.
+## Take the tavern with you
 
-## Test
+Play in your browser on desktop, tablet or phone. The tavern has its own framing for portrait and landscape, so you can turn your phone mid-match without losing your turn. Add NoX Dice to your Home Screen to play without the browser toolbar.
 
-```bash
-pnpm test
-pnpm test:e2e
-```
+---
 
-`pnpm test` runs Vitest unit and integration tests for the game rules, turn flow, CPU behavior, settings, and app wiring.
-
-`pnpm test:e2e` runs Playwright browser flows for the menu, settings persistence, player turns, busts, hot dice, win flow, 3D dice selection, canvas rendering, and roll animation.
-
-## Architecture Notes
-
-- Game rules live in pure TypeScript under `src/game/core`.
-- CPU decision logic lives under `src/game/ai`.
-- React DOM UI lives under `src/game/ui`.
-- Three.js/R3F rendering lives under `src/game/render`.
-- Settings and setup preferences persist through Zustand/localStorage stores under `src/game/store`.
-- Dice outcomes come from logic RNG, not physics or rendered orientation.
-
-## Asset And Audio Credits
-
-- Current table, dice, rune, candle, and UI visuals are procedural placeholder assets implemented in code.
-- Current sound effects and ambient music are synthesized with the browser Web Audio API.
-- No third-party art, model, texture, or audio assets are bundled in the prototype.
-- Reusable generated-asset prompt direction is stored in `.prompts/ASSET_PROMPTS.md` for future production assets.
-
-## Known Limitations
-
-- The production bundle currently includes the Three.js/R3F game runtime in a large JavaScript chunk. This is acceptable for the prototype, but release hardening should split the 3D game route/runtime into smaller chunks.
-- Visual assets are procedural placeholders rather than final hand-authored or generated production assets.
-- Audio is synthesized placeholder feedback, not final mixed game audio.
-- Browser support has been validated through Chromium Playwright flows; broader browser/device QA remains a release task.
-- There is no save game, account system, multiplayer, campaign mode, leaderboard, monetization, or mobile app packaging.
-
-## Spec Documents
-
-Implementation source-of-truth documents live in `docs/`:
-
-1. `docs/00_PROJECT_CONTEXT.md`
-2. `docs/01_PRODUCT_BRIEF.md`
-3. `docs/02_GAME_RULES_AND_SCORING.md`
-4. `docs/03_TECHNICAL_ARCHITECTURE.md`
-5. `docs/04_VISUAL_AND_ASSET_DIRECTION.md`
-6. `docs/05_AI_OPPONENT_DESIGN.md`
-7. `docs/06_IMPLEMENTATION_PLAN.md`
-8. `docs/07_TESTING_AND_ACCEPTANCE.md`
+[Scoring rules](docs/02_GAME_RULES_AND_SCORING.md) · [Art and music](docs/04_VISUAL_AND_ASSET_DIRECTION.md) · [Development and hosting](docs/DEVELOPMENT.md)

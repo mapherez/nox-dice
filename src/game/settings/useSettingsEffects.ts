@@ -23,8 +23,14 @@ export function useSettingsEffects() {
   }, [animationSpeed, reducedMotion]);
 
   useEffect(() => {
-    const unlockAudio = () => {
+    const unlockAudio = (event: Event) => {
       void noxAudio.unlock();
+      if (
+        event.type === 'pointerdown' &&
+        event.target instanceof Element &&
+        event.target.closest('button.seal:enabled,button.nox-chip:enabled')
+      )
+        noxAudio.play('click');
     };
 
     window.addEventListener('pointerdown', unlockAudio, { capture: true });
